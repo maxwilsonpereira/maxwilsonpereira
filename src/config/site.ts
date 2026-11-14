@@ -51,6 +51,7 @@ export const routes = {
   support: 'pages/apoio-pix.html',
   soInLovePurchase: 'pages/albums/so-in-love-pix.html',
   soInLoveDownload: 'pages/albums/so-in-love.html',
+  showInfo: 'pages/infos-show-21-dez.html',
 } as const;
 
 export type RouteKey = keyof typeof routes;

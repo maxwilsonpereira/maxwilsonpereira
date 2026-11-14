@@ -17,8 +17,9 @@ const portugueseOnly = [
   'pages/apoio-pix.html',
   'pages/albums/so-in-love-pix.html',
 ];
+const unlisted = 'pages/infos-show-21-dez.html';
 const indexableTranslated = translated.filter((route) => route !== 'pages/albums/so-in-love.html');
-const expected = [...locales.flatMap((locale) => translated.map((route) => `${locale}${route}`)), ...portugueseOnly, '404.html'];
+const expected = [...locales.flatMap((locale) => translated.map((route) => `${locale}${route}`)), ...portugueseOnly, unlisted, '404.html'];
 const issues = [];
 const canonicalOwners = new Map();
 
@@ -34,7 +35,7 @@ for (const route of expected) {
   if (count(/<title>[^<]+<\/title>/giu) !== 1) issues.push(`${route}: expected one title`);
   if (count(/<h1\b/giu) !== 1) issues.push(`${route}: expected one h1`);
   if (count(/<html\s+lang="[^"]+"/giu) !== 1) issues.push(`${route}: missing html lang`);
-  if (route !== '404.html') {
+  if (route !== '404.html' && route !== unlisted) {
     if (count(/<meta\s+name="description"/giu) !== 1) issues.push(`${route}: expected one description`);
     if (count(/<link\s+rel="canonical"/giu) !== 1) issues.push(`${route}: expected one canonical`);
     if (count(/<meta\s+name="robots"/giu) !== 1) issues.push(`${route}: expected one robots directive`);
@@ -55,7 +56,7 @@ for (const route of expected) {
     const ogUrl = html.match(/<meta\s+property="og:url"\s+content="([^"]+)"/iu)?.[1];
     if (ogUrl !== canonical) issues.push(`${route}: og:url must match canonical`);
     const robots = html.match(/<meta\s+name="robots"\s+content="([^"]+)"/iu)?.[1] ?? '';
-    const shouldNoindex = route.endsWith('pages/albums/so-in-love.html');
+    const shouldNoindex = route.endsWith('pages/albums/so-in-love.html') || route === unlisted;
     if (shouldNoindex ? !robots.includes('noindex') : !robots.includes('index')) issues.push(`${route}: incorrect robots directive`);
     const isTranslated = translated.some((candidate) => route.endsWith(candidate));
     if (isTranslated && count(/<link\s+rel="alternate"\s+hreflang=/giu) !== 5) issues.push(`${route}: expected five hreflang links`);
@@ -114,7 +115,27 @@ for (const route of [...locales.flatMap((locale) => indexableTranslated.map((ite
   if (!sitemap.includes(`https://maxwilsonpereira.com.br/${publicRoute}`)) issues.push(`Sitemap missing /${publicRoute}`);
 }
 if (sitemap.includes('/pages/albums/so-in-love.html')) issues.push('Protected download route must not be in sitemap');
+if (sitemap.includes(`/${unlisted}`)) issues.push('Unlisted show route must not be in sitemap');
 if ([...sitemap.matchAll(/<url>/giu)].length !== 30) issues.push('Sitemap must contain exactly 30 indexable canonical URLs');
+
+const showPage = await fs.readFile(path.join(output, ...unlisted.split('/')), 'utf8');
+if (!showPage.includes('content="noindex, nofollow, noarchive, nosnippet"')) issues.push('Unlisted show route must be noindex');
+for (const pattern of [/<meta\s+name="description"/iu, /<link\s+rel="canonical"/iu, /<link\s+rel="alternate"\s+hreflang=/iu, /<meta\s+property="og:/iu, /<meta\s+name="twitter:/iu, /<script\s+type="application\/ld\+json"/iu]) {
+  if (pattern.test(showPage)) issues.push(`Unlisted show route contains SEO markup: ${pattern}`);
+}
+if (showPage.includes('class="hero-bg"')) issues.push('Unlisted show route must not render a hero background');
+if (await exists(path.join(output, 'pages', 'infos-show-21-dezembre.html'))) issues.push('Old show route must not exist');
+for (const filename of ['BANNER_16x9.png', 'BANNER_IG_9x16.png']) {
+  const assetPath = `/assets/show-21-dezembro/${filename}`;
+  if (!(await exists(path.join(output, ...assetPath.slice(1).split('/'))))) issues.push(`Missing show image: ${assetPath}`);
+  if (!showPage.includes(`src="${assetPath}"`) || !showPage.includes(`href="${assetPath}" download="${filename}"`)) {
+    issues.push(`Show image lacks preview or download: ${filename}`);
+  }
+}
+for (const route of expected.filter((route) => route !== unlisted)) {
+  const html = await fs.readFile(path.join(output, ...route.split('/')), 'utf8');
+  if (html.includes(unlisted)) issues.push(`${route}: link to unlisted show route`);
+}
 
 const robots = await fs.readFile(path.join(output, 'robots.txt'), 'utf8');
 for (const required of ['User-agent: OAI-SearchBot', 'User-agent: ChatGPT-User', 'User-agent: *', 'Sitemap: https://maxwilsonpereira.com.br/sitemap.xml']) {

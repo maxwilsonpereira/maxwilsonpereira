@@ -63,6 +63,11 @@ const seoSource: Record<RouteKey, SeoData> = {
     ogDescription: 'Baixe o álbum SO IN LOVE e obrigado por apoiar a jornada artística de Max Wilson Pereira.',
     noindex: true,
   },
+  showInfo: {
+    title: 'Materiais do show de 21 de dezembro | Max Wilson Pereira',
+    description: 'Imagens para os integrantes do show de 21 de dezembro de 2026.',
+    noindex: true,
+  },
 };
 
 export function getSeo(route: RouteKey, locale: Locale): SeoData {
