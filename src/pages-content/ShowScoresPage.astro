@@ -1,0 +1,105 @@
+---
+import ShowInfoLayout from '@/layouts/ShowInfoLayout.astro';
+import ShowFileActions from '@/components/ShowFileActions.astro';
+import { showScores, completeLyrics, additionalScore } from '@/data/show-scores';
+---
+
+<ShowInfoLayout route="showScores" title="Letras & Partituras">
+  <div class="show-scores">
+    <div class="show-scores-complete">
+      <div><h2>Caderno completo de letras</h2><p>Todas as letras reunidas em um PDF.</p></div>
+      <ShowFileActions file={completeLyrics} label="Caderno completo de letras" />
+    </div>
+    <p class="show-scores-intro">Arquivos disponíveis na ordem do repertório. A numeração corresponde às músicas do show.</p>
+    <ol class="show-scores-list" role="list" aria-label="Arquivos por música">
+      {showScores.map((song) => (
+        <li value={song.number}>
+          <h2><span class="show-scores-number" aria-hidden="true">{song.number}.</span> {song.title}</h2>
+          {song.files.map((file) => (
+            <div class="show-scores-file">
+              <span>{file.label}</span>
+              <ShowFileActions file={file.file} label={`${song.title} — ${file.label}`} />
+            </div>
+          ))}
+        </li>
+      ))}
+    </ol>
+    <section class="show-scores-additional" aria-labelledby="additional-scores-title">
+      <h2 id="additional-scores-title">Material adicional</h2>
+      <div class="show-scores-file"><span>Non ti Scordar di me · Partitura</span><ShowFileActions file={additionalScore} label="Non ti Scordar di me — Partitura" /></div>
+    </section>
+  </div>
+</ShowInfoLayout>
+
+<style>
+  .show-scores {
+    max-width: 56rem;
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--editorial-prose-size);
+    font-weight: 600;
+    letter-spacing: normal;
+    line-height: 1.4;
+  }
+
+  .show-scores-complete {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3) var(--space-6);
+    padding-block: var(--space-5);
+    border-block: 1px solid var(--color-line-light);
+  }
+
+  .show-scores-complete h2 {
+    color: var(--color-bordeaux);
+  }
+
+  .show-scores-complete p,
+  .show-scores-intro {
+    font-size: 1rem;
+  }
+
+  .show-scores-intro {
+    margin-block: var(--space-5);
+  }
+
+  .show-scores-list {
+    list-style: none;
+  }
+
+  .show-scores-list li {
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-line-light);
+  }
+
+  .show-scores-number {
+    display: inline-block;
+    min-width: 2.5ch;
+    color: var(--color-bordeaux);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .show-scores-file {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: var(--space-5);
+    font-size: 1rem;
+  }
+
+  .show-scores-additional {
+    margin-top: var(--space-7);
+  }
+
+  .show-scores-additional h2 {
+    margin-bottom: var(--space-3);
+    color: var(--color-bordeaux);
+  }
+</style>

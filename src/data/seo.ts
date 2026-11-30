@@ -73,6 +73,11 @@ const seoSource: Record<RouteKey, SeoData> = {
     description: 'Imagens de divulgação para os músicos do show de 21 de dezembro de 2026.',
     noindex: true,
   },
+  showScores: {
+    title: 'Letras & Partituras | Eternas Canções',
+    description: 'Letras e partituras para os músicos do show.',
+    noindex: true,
+  },
 };
 
 export function getSeo(route: RouteKey, locale: Locale): SeoData {

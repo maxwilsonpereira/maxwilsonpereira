@@ -53,6 +53,7 @@ export const routes = {
   soInLoveDownload: 'pages/albums/so-in-love.html',
   showInfo: 'pages/infos-show.html',
   showMaterials: 'pages/infos-show-21-dez/material-de-divulgacao.html',
+  showScores: 'pages/infos-show/letras-e-partituras.html',
 } as const;
 
 export type RouteKey = keyof typeof routes;

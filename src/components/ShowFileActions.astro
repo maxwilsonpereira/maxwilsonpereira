@@ -1,0 +1,35 @@
+---
+import { scoreAssetPath } from '@/data/show-scores';
+interface Props { file: string; label: string; }
+const { file, label } = Astro.props;
+const href = scoreAssetPath(file);
+---
+
+<span class="show-file-actions">
+  <a href={href} target="_blank" rel="noopener" aria-label={`Visualizar ${label} (PDF, nova aba)`}>Visualizar</a>
+  <a href={href} download={file} aria-label={`Baixar ${label} em PDF`}>Baixar PDF</a>
+</span>
+
+<style>
+  .show-file-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-bordeaux);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover,
+  a:focus-visible {
+    color: var(--color-ink);
+  }
+</style>

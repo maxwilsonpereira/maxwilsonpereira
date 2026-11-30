@@ -19,7 +19,8 @@ const portugueseOnly = [
 ];
 const showIntro = 'pages/infos-show.html';
 const showMaterials = 'pages/infos-show-21-dez/material-de-divulgacao.html';
-const unlisted = [showIntro, showMaterials];
+const showScores = 'pages/infos-show/letras-e-partituras.html';
+const unlisted = [showIntro, showMaterials, showScores];
 const indexableTranslated = translated.filter((route) => route !== 'pages/albums/so-in-love.html');
 const expected = [...locales.flatMap((locale) => translated.map((route) => `${locale}${route}`)), ...portugueseOnly, ...unlisted, '404.html'];
 const issues = [];
@@ -134,6 +135,22 @@ if (await exists(path.join(output, 'pages', 'infos-show-21-dezembre.html'))) iss
 if (await exists(path.join(output, 'pages', 'infos-show-21-dez.html'))) issues.push('Renamed show route must not exist at its old URL');
 const introPage = await fs.readFile(path.join(output, ...showIntro.split('/')), 'utf8');
 const showPage = await fs.readFile(path.join(output, ...showMaterials.split('/')), 'utf8');
+const scoresPage = await fs.readFile(path.join(output, ...showScores.split('/')), 'utf8');
+const scoreFiles = [...new Set([...scoresPage.matchAll(/href="(\/assets\/show\/letras-partituras\/[^"]+\.pdf)"/giu)].map((match) => match[1]))];
+if (scoreFiles.length !== 20) issues.push('Show scores must link to all 20 PDFs');
+for (const asset of scoreFiles) {
+  if (!scoresPage.includes(`href="${asset}" target="_blank"`) || !scoresPage.includes(`href="${asset}" download=`)) {
+    issues.push(`Show score needs preview and download: ${asset}`);
+  }
+}
+for (const route of unlisted) {
+  const html = await fs.readFile(path.join(output, ...route.split('/')), 'utf8');
+  const nav = html.match(/<nav\b[^>]*class="show-info-nav"[^>]*>([\s\S]*?)<\/nav>/iu)?.[1] ?? '';
+  const links = [...nav.matchAll(/href="([^"]+)"/giu)].map((match) => match[1]);
+  if (links.join(',') !== [showIntro, showScores, showMaterials].map((item) => `/${item}`).join(',')) {
+    issues.push(`${route}: musician tabs must be Information, Lyrics & Scores, Promotion`);
+  }
+}
 if (!introPage.includes(`href="/${showMaterials}"`)) issues.push('Show intro must link to materials');
 if (!showPage.includes(`href="/${showIntro}"`)) issues.push('Show materials must link back to intro');
 if (introPage.includes('/assets/show-21-dezembro/')) issues.push('Show intro must not include promotional images');

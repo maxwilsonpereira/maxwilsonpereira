@@ -4,7 +4,7 @@ import ShowRepertoire from '@/components/ShowRepertoire.astro';
 import { concertEvent } from '@/config/site';
 ---
 
-<ShowInfoLayout route="showInfo" title="Informações do show" titleAccent="Eternas Canções">
+<ShowInfoLayout route="showInfo" title="Informações do show">
   <div class="show-intro">
     <p><time datetime={concertEvent.startDate}>{concertEvent.dateLabel}, às {concertEvent.timeLabel}</time><br />{concertEvent.venue} · {concertEvent.venueDetail}, {concertEvent.city}</p>
     <section class="show-rehearsals" aria-labelledby="show-rehearsals-title">
@@ -13,6 +13,10 @@ import { concertEvent } from '@/config/site';
         <li><strong>17 de dezembro · Quinta-feira</strong><span>14:00 às 17:00</span></li>
         <li><strong>19 de dezembro · Sábado</strong><span>09:00 às 12:00</span></li>
       </ul>
+    </section>
+    <section class="show-tickets" aria-labelledby="show-tickets-title">
+      <h2 id="show-tickets-title">LINK PARA COMPRA DE INGRESSOS</h2>
+      <a class="show-ticket-url" href={concertEvent.ticketUrl} target="_blank" rel="noopener external">{concertEvent.ticketUrl}</a>
     </section>
   </div>
   <ShowRepertoire />
@@ -33,7 +37,8 @@ import { concertEvent } from '@/config/site';
     color: var(--color-ink);
   }
 
-  .show-rehearsals h2 {
+  .show-rehearsals h2,
+  .show-tickets h2 {
     margin: 0 0 var(--space-3);
     color: var(--color-bordeaux);
     font-family: var(--font-body);
@@ -68,5 +73,30 @@ import { concertEvent } from '@/config/site';
     font-weight: 600;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
+  }
+
+  .show-ticket-url,
+  .show-ticket-url:visited {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: #0000ee;
+    font-family: var(--font-body);
+    font-size: var(--editorial-prose-size);
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .show-tickets {
+    margin-top: var(--space-6);
+  }
+
+  .show-ticket-url:hover,
+  .show-ticket-url:focus-visible {
+    color: #0000ee;
   }
 </style>

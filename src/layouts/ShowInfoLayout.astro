@@ -3,13 +3,14 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { pathFor } from '@/config/site';
 
 interface Props {
-  route: 'showInfo' | 'showMaterials';
+  route: 'showInfo' | 'showMaterials' | 'showScores';
   title: string;
   titleAccent?: string;
 }
 const { route, title, titleAccent } = Astro.props;
 const sections = [
   { route: 'showInfo', label: 'Informações' },
+  { route: 'showScores', label: 'Letras & Partituras' },
   { route: 'showMaterials', label: 'Divulgação' },
 ] as const;
 ---
