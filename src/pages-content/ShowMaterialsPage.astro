@@ -1,0 +1,87 @@
+---
+import ShowInfoLayout from '@/layouts/ShowInfoLayout.astro';
+
+const images = [
+  {
+    title: 'Banner horizontal (16:9)',
+    file: 'BANNER_16x9.png',
+    width: 1672,
+    height: 942,
+  },
+  {
+    title: 'Banner vertical (9:16)',
+    file: 'BANNER_IG_9x16.png',
+    width: 1080,
+    height: 1920,
+  },
+];
+---
+
+<ShowInfoLayout route="showMaterials" title="Material de divulgação">
+  <p class="materials-intro">Baixe as imagens do show para compartilhar nas redes sociais. Escolha o formato horizontal ou vertical.</p>
+  <div class="show-info-images">
+        {images.map((image) => {
+          const src = `/assets/show-21-dezembro/${image.file}`;
+          return (
+            <figure>
+              <a class="show-info-preview" href={src} download={image.file} aria-label={`Baixar ${image.title}`}>
+                <img src={src} alt={image.title} width={image.width} height={image.height} loading="lazy" />
+              </a>
+              <figcaption>
+                <span>{image.title}</span>
+                <a class="button button-primary" href={src} download={image.file}>Baixar PNG</a>
+              </figcaption>
+            </figure>
+          );
+        })}
+      </div>
+</ShowInfoLayout>
+
+<style>
+  .materials-intro {
+    margin-bottom: var(--space-6);
+    max-width: 68ch;
+  }
+
+  .show-info-images {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  figure {
+    min-width: 0;
+  }
+
+  .show-info-preview {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 20rem;
+    border: 1px solid var(--color-line-light);
+  }
+
+  figcaption {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+
+  figcaption span {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  @media (min-width: 48rem) {
+    .show-info-images {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

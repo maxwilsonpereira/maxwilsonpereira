@@ -21,7 +21,7 @@ const seo = getSeo(route, locale);
 const canonical = urlFor(route, locale);
 const image = new URL(seo.image ?? '/assets/optimized/og-max-wilson.jpg', SITE_URL).href;
 const hasTranslations = (translatedRouteKeys as readonly RouteKey[]).includes(route);
-const isUnlisted = route === 'showInfo';
+const isUnlisted = route === 'showInfo' || route === 'showMaterials';
 const schema = isUnlisted ? undefined : buildStructuredData(route, locale, seo);
 ---
 
@@ -84,7 +84,7 @@ const schema = isUnlisted ? undefined : buildStructuredData(route, locale, seo);
   </head>
   <body class={bodyClass}>
     <a class="skip-link" href="#main-content">{t(locale, 'Pular para o conteúdo')}</a>
-    {route !== 'home' && route !== 'showInfo' && <div class="hero-bg" aria-hidden="true"></div>}
+    {route !== 'home' && !isUnlisted && <div class="hero-bg" aria-hidden="true"></div>}
     <Header {locale} {route} />
     <slot />
     <Footer {locale} {route} />

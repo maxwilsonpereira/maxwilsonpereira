@@ -1,0 +1,149 @@
+---
+const repertoire = [
+  { title: 'Overture orquestra', note: 'Medley Musicais?', performers: 'Orquestra', duration: '4 min', key: '' },
+  { title: 'Some Enchanted Evening', note: '', performers: 'Solo · Max', duration: '3 min 30 s', key: 'C' },
+  { title: 'The Way You Look Tonight', note: '', performers: 'Solo · Max', duration: '3 min 30 s', key: 'Eb' },
+  { title: 'Eu Nunca Mais Vou te Esquecer', note: '', performers: 'Solo · Max', duration: '3 min 30 s', key: '' },
+  { title: 'Somewhere', note: '', performers: 'Dueto · Max e Geraldo', duration: '3 min', key: 'F' },
+  { title: 'Let Me Fall', note: 'Josh Groban', performers: 'Solo · Geraldo', duration: '4 min', key: '' },
+  { title: 'Tonight', note: 'West Side Story', performers: 'Dueto · Juliana e Geraldo', duration: '4 min', key: '' },
+  { title: 'Nella Fantasia', note: '', performers: 'Solo · Juliana', duration: '4 min', key: '' },
+  { title: 'Il Mondo', note: 'All Together', performers: 'Ensemble', duration: '4 min', key: 'D' },
+  { title: 'Intermezzo orquestra', note: 'Cinema Paradiso?', performers: 'Orquestra', duration: '4 min', key: '' },
+  { title: 'The Phantom of the Opera', note: '', performers: 'Dueto · Juliana e Geraldo', duration: '3 min 30 s', key: '' },
+  { title: 'All I Ask of You', note: '', performers: 'Dueto · Max e Juliana', duration: '3 min 30 s', key: '' },
+  { title: 'Feeling Good', note: '', performers: 'Dueto · Max e Geraldo', duration: '4 min', key: 'Dm' },
+  { title: 'Hero', note: '', performers: 'Ensemble', duration: '4 min', key: '' },
+];
+const encores = [
+  { title: 'Eu Sei que Vou te Amar', note: '', performers: 'Dueto · Max e Sylvia', duration: '1 min 30 s', key: 'D' },
+  { title: "Libiamo, ne’ lieti calici", note: 'La Traviata', performers: 'Ensemble', duration: '3 min', key: '' },
+];
+const groups = [
+  { title: 'Repertório do show', id: 'show-repertoire-title', start: 1, items: repertoire },
+  { title: 'Bis', id: 'show-encores-title', start: 15, items: encores },
+];
+---
+
+<section class="show-repertoire" aria-labelledby="show-repertoire-title">
+  {groups.map((group, groupIndex) => (
+    <>
+      {groupIndex === 1 && <p class="show-repertoire-pause">Fim do show · Agradecimentos</p>}
+      <h2 id={group.id}>{group.title}</h2>
+      <ol start={group.start} aria-labelledby={group.id}>
+        {group.items.map((item, index) => (
+          <li>
+            <span class="show-repertoire-number" aria-hidden="true">{group.start + index}.</span>
+            <div class="show-repertoire-song">
+              <strong class="show-repertoire-title">{item.title}</strong>{item.note && <> <span class="show-repertoire-note">({item.note})</span></>}
+              <span class="show-repertoire-divider" aria-hidden="true">|</span>
+              <span class="show-repertoire-performers">{item.performers}</span>
+              {item.key && <><span class="show-repertoire-divider" aria-hidden="true">|</span><span class="show-repertoire-key">Tom: {item.key}</span></>}
+              <span class="show-repertoire-divider" aria-hidden="true">|</span>
+              <span class="show-repertoire-duration">{item.duration}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </>
+  ))}
+  <p class="show-repertoire-total"><span>Duração total <small>sem as falas</small></span><strong>57 min</strong></p>
+</section>
+
+<style>
+  .show-repertoire {
+    max-width: 56rem;
+    margin-top: var(--space-7);
+  }
+
+  h2 {
+    margin: 0 0 var(--space-5);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 600;
+    letter-spacing: var(--title-letter-spacing);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  ol {
+    list-style: none;
+    border-top: 1px solid var(--color-line-light);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 2ch minmax(0, 1fr);
+    column-gap: var(--space-4);
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-line-light);
+    line-height: 1.5;
+  }
+
+  .show-repertoire-number,
+  .show-repertoire-duration {
+    font-size: 1rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .show-repertoire-title {
+    color: var(--color-ink);
+    font-size: var(--editorial-prose-size);
+    font-weight: 600;
+  }
+
+  .show-repertoire-song {
+    font-size: 1rem;
+  }
+
+  .show-repertoire-divider {
+    margin-inline: var(--space-2);
+    color: var(--color-graphite);
+    font-weight: 400;
+  }
+
+  .show-repertoire-performers {
+    color: var(--color-bordeaux);
+    font-weight: 600;
+  }
+
+  .show-repertoire-performers,
+  .show-repertoire-key,
+  .show-repertoire-duration {
+    white-space: nowrap;
+  }
+
+  .show-repertoire-pause {
+    margin-block: var(--space-5) var(--space-6);
+    color: var(--color-bordeaux);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .show-repertoire-total {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+    padding-block: var(--space-5);
+    border-block: 1px solid var(--color-line-light);
+  }
+
+  .show-repertoire-total small {
+    display: block;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  .show-repertoire-total strong {
+    color: var(--color-bordeaux);
+    font-size: 2rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+</style>

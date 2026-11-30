@@ -64,8 +64,13 @@ const seoSource: Record<RouteKey, SeoData> = {
     noindex: true,
   },
   showInfo: {
-    title: 'Materiais do show de 21 de dezembro | Max Wilson Pereira',
-    description: 'Imagens para os integrantes do show de 21 de dezembro de 2026.',
+    title: 'Informações do show de 21 de dezembro | Max Wilson Pereira',
+    description: 'Organização do show de 21 de dezembro de 2026. Área destinada aos músicos.',
+    noindex: true,
+  },
+  showMaterials: {
+    title: 'Material de divulgação | Show de 21 de dezembro',
+    description: 'Imagens de divulgação para os músicos do show de 21 de dezembro de 2026.',
     noindex: true,
   },
 };

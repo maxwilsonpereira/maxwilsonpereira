@@ -1,118 +1,72 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-
-const images = [
-  {
-    title: 'Banner horizontal (16:9)',
-    file: 'BANNER_16x9.png',
-    width: 1672,
-    height: 942,
-  },
-  {
-    title: 'Banner vertical (9:16)',
-    file: 'BANNER_IG_9x16.png',
-    width: 1080,
-    height: 1920,
-  },
-];
+import ShowInfoLayout from '@/layouts/ShowInfoLayout.astro';
+import ShowRepertoire from '@/components/ShowRepertoire.astro';
+import { concertEvent } from '@/config/site';
 ---
 
-<BaseLayout locale="pt" route="showInfo" bodyClass="page-sub page-show-info">
-  <main class="show-info" id="main-content">
-    <section aria-labelledby="show-info-title">
-      <h1 id="show-info-title">Imagens para o show de 21 de dezembro</h1>
-      <div class="show-info-images">
-        {images.map((image) => {
-          const src = `/assets/show-21-dezembro/${image.file}`;
-          return (
-            <figure>
-              <a class="show-info-preview" href={src} download={image.file} aria-label={`Baixar ${image.title}`}>
-                <img src={src} alt={image.title} width={image.width} height={image.height} loading="lazy" />
-              </a>
-              <figcaption>
-                <span>{image.title}</span>
-                <a class="button button-primary" href={src} download={image.file}>Baixar PNG</a>
-              </figcaption>
-            </figure>
-          );
-        })}
-      </div>
+<ShowInfoLayout route="showInfo" title="Informações do show" titleAccent="Eternas Canções">
+  <div class="show-intro">
+    <p><time datetime={concertEvent.startDate}>{concertEvent.dateLabel}, às {concertEvent.timeLabel}</time><br />{concertEvent.venue} · {concertEvent.venueDetail}, {concertEvent.city}</p>
+    <section class="show-rehearsals" aria-labelledby="show-rehearsals-title">
+      <h2 id="show-rehearsals-title">Datas dos ensaios</h2>
+      <ul>
+        <li><strong>17 de dezembro · Quinta-feira</strong><span>14:00 às 17:00</span></li>
+        <li><strong>19 de dezembro · Sábado</strong><span>09:00 às 12:00</span></li>
+      </ul>
     </section>
-  </main>
-</BaseLayout>
+  </div>
+  <ShowRepertoire />
+</ShowInfoLayout>
 
 <style>
-  :global(body.page-show-info) {
-    background: var(--color-ivory);
+  .show-intro {
+    max-width: 68ch;
   }
 
-  :global(body.page-show-info::after) {
-    display: none;
-  }
-
-  .show-info {
-    position: relative;
-    z-index: 10;
-    min-height: 70vh;
-    padding: calc(var(--header-height) + var(--space-5)) var(--page-gutter) var(--space-8);
-    color: var(--color-graphite);
-    font-family: var(--font-body);
-  }
-
-  .show-info section {
-    max-width: var(--content-max);
-    margin-inline: auto;
-  }
-
-  h1 {
-    margin-bottom: var(--space-5);
-    color: var(--color-ink);
-    font-family: var(--font-display);
-    font-size: clamp(1.9rem, 4vw, 2.8rem);
-    font-weight: 400;
-    line-height: 1.1;
-  }
-
-  .show-info-images {
-    display: grid;
-    gap: var(--space-6);
-  }
-
-  figure {
-    min-width: 0;
-  }
-
-  .show-info-preview {
-    display: block;
-    width: fit-content;
-    max-width: 100%;
-  }
-
-  img {
-    display: block;
-    width: auto;
-    max-width: 100%;
-    height: auto;
-    max-height: 20rem;
-    border: 1px solid var(--color-line-light);
-  }
-
-  figcaption {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3) var(--space-5);
-    margin-top: var(--space-3);
-  }
-
-  figcaption span {
-    font-size: 0.95rem;
+  .show-intro time {
+    color: var(--color-bordeaux);
     font-weight: 600;
   }
 
-  @media (min-width: 48rem) {
-    .show-info-images {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .show-rehearsals {
+    margin-top: var(--space-6);
+    color: var(--color-ink);
+  }
+
+  .show-rehearsals h2 {
+    margin: 0 0 var(--space-3);
+    color: var(--color-bordeaux);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .show-rehearsals ul {
+    list-style: none;
+  }
+
+  .show-rehearsals li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
+    padding-block: var(--space-2);
+    border-bottom: 1px solid var(--color-line-light);
+    font-size: var(--editorial-prose-size);
+    line-height: 1.5;
+  }
+
+  .show-rehearsals strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .show-rehearsals li span {
+    color: var(--color-bordeaux);
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
 </style>

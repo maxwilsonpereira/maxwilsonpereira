@@ -1,0 +1,101 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { pathFor } from '@/config/site';
+
+interface Props {
+  route: 'showInfo' | 'showMaterials';
+  title: string;
+  titleAccent?: string;
+}
+const { route, title, titleAccent } = Astro.props;
+const sections = [
+  { route: 'showInfo', label: 'Informações' },
+  { route: 'showMaterials', label: 'Divulgação' },
+] as const;
+---
+
+<BaseLayout locale="pt" {route} bodyClass="page-sub page-show-info">
+  <main class="show-info" id="main-content">
+    <div class="show-info-content">
+      <nav class="show-info-nav" aria-label="Área dos músicos">
+        {sections.map((section) => (
+          <a href={pathFor(section.route)} aria-current={route === section.route ? 'page' : undefined}>{section.label}</a>
+        ))}
+      </nav>
+      <section aria-labelledby="show-info-title">
+        <h1 id="show-info-title">{title}{titleAccent && <> <span>{titleAccent}</span></>}</h1>
+        <slot />
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  :global(body.page-show-info) {
+    background: var(--color-ivory);
+  }
+
+  :global(body.page-show-info::after) {
+    display: none;
+  }
+
+  .show-info {
+    position: relative;
+    z-index: 10;
+    min-height: 70vh;
+    padding: calc(var(--header-height) + var(--space-5)) var(--page-gutter) var(--space-8);
+    color: var(--color-graphite);
+    font-family: var(--font-body);
+    font-size: var(--editorial-prose-size);
+    font-weight: var(--editorial-prose-weight);
+    line-height: 1.65;
+  }
+
+  .show-info-content {
+    max-width: var(--content-max);
+    margin-inline: auto;
+  }
+
+  .show-info-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    margin-bottom: var(--space-7);
+    border-bottom: 1px solid var(--color-line-light);
+  }
+
+  .show-info-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3.25rem;
+    padding-block: var(--space-3);
+    border-bottom: 2px solid transparent;
+    color: var(--color-graphite);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .show-info-nav a[aria-current='page'],
+  .show-info-nav a:hover,
+  .show-info-nav a:focus-visible {
+    border-bottom-color: var(--color-bordeaux);
+    color: var(--color-bordeaux);
+  }
+
+  h1 {
+    margin-bottom: var(--space-6);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 600;
+    letter-spacing: var(--title-letter-spacing);
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  h1 span {
+    color: var(--color-bordeaux);
+  }
+</style>

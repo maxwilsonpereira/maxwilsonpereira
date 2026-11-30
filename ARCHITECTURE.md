@@ -43,10 +43,11 @@ To add a fifth language, add its locale configuration, translation dictionary, m
 | Support             | `/pages/apoio-pix.html`             | Portuguese only                            | Preserved         |
 | SO IN LOVE purchase | `/pages/albums/so-in-love-pix.html` | Portuguese only                            | Preserved         |
 | SO IN LOVE download | `/pages/albums/so-in-love.html`     | `/{locale}/pages/albums/so-in-love.html`   | Protected/noindex |
-| Show materials      | `/pages/infos-show-21-dez.html`      | Portuguese only                            | Unlisted/noindex  |
+| Show information    | `/pages/infos-show.html`             | Portuguese only                            | Unlisted/noindex  |
+| Show materials      | `/pages/infos-show-21-dez/material-de-divulgacao.html` | Portuguese only | Unlisted/noindex |
 
 Astro's file output keeps the legacy `.html` pages. `scripts/postbuild.mjs` places localized homepages at `/{locale}/index.html` and creates the exact canonical sitemap.
 
 ## Build safeguards
 
-`npm run build` runs localization checks, Astro diagnostics, static generation, URL-sensitive post-processing, and validation of 36 HTML documents. Validation covers required routes, titles, descriptions, canonicals, language tags, reciprocal hreflang, one H1, alt text, JSON-LD, local references, the support dialog's first-paint ordering, public control files, sitemap coverage, and the show page's unlisted downloads.
+`npm run build` runs localization checks, Astro diagnostics, static generation, URL-sensitive post-processing, and validation of 37 HTML documents. Validation covers required routes, titles, descriptions, canonicals, language tags, reciprocal hreflang, one H1, alt text, JSON-LD, local references, the support dialog's first-paint ordering, public control files, sitemap coverage, and navigation, unlisted pages, and image downloads in the musicians' area.

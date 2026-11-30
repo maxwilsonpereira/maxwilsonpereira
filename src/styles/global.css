@@ -706,7 +706,7 @@ h1 {
 h2 {
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--text-primary);
+  color: inherit;
   margin: 24px 0 12px;
   letter-spacing: 0;
 }
@@ -1672,14 +1672,14 @@ img.hero--anchor-bottom {
   opacity: 0.62;
 }
 
-/* Lists */
-ul {
+/* Decorative lists belong to the preserved public content sections. */
+:where(.content-section) ul {
   list-style: none;
   margin: 16px 0 24px;
   padding: 0;
 }
 
-ul li {
+:where(.content-section) ul li {
   padding: 10px 0;
   font-size: 0.95rem;
   color: var(--text-secondary);
@@ -1687,11 +1687,11 @@ ul li {
   line-height: 1.4;
 }
 
-ul li:last-child {
+:where(.content-section) ul li:last-child {
   border-bottom: none;
 }
 
-ul li::before {
+:where(.content-section) ul li::before {
   content: "♫";
   margin-right: 12px;
   opacity: 0.6;
