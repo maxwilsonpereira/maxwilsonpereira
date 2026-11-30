@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { pathFor } from '@/config/site';
 
 interface Props {
-  route: 'showInfo' | 'showMaterials' | 'showScores';
+  route: 'showInfo' | 'showMaterials' | 'showScores' | 'showMusic';
   title: string;
   titleAccent?: string;
 }
@@ -12,6 +12,7 @@ const sections = [
   { route: 'showInfo', label: 'Informações' },
   { route: 'showScores', label: 'Letras & Partituras' },
   { route: 'showMaterials', label: 'Divulgação' },
+  { route: 'showMusic', label: 'Músicas (MP3)' },
 ] as const;
 ---
 
@@ -28,6 +29,7 @@ const sections = [
         <slot />
       </section>
     </div>
+    <slot name="full-width" />
   </main>
 </BaseLayout>
 
@@ -44,7 +46,7 @@ const sections = [
     position: relative;
     z-index: 10;
     min-height: 70vh;
-    padding: calc(var(--header-height) + var(--space-5)) var(--page-gutter) var(--space-8);
+    padding: calc(var(--header-height) + var(--space-5)) 0 var(--space-8);
     color: var(--color-graphite);
     font-family: var(--font-body);
     font-size: var(--editorial-prose-size);
@@ -53,6 +55,7 @@ const sections = [
   }
 
   .show-info-content {
+    width: calc(100% - 2 * var(--page-gutter));
     max-width: var(--content-max);
     margin-inline: auto;
   }

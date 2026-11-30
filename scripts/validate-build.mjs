@@ -20,7 +20,8 @@ const portugueseOnly = [
 const showIntro = 'pages/infos-show.html';
 const showMaterials = 'pages/infos-show-21-dez/material-de-divulgacao.html';
 const showScores = 'pages/infos-show/letras-e-partituras.html';
-const unlisted = [showIntro, showMaterials, showScores];
+const showMusic = 'pages/infos-show/musicas-mp3.html';
+const unlisted = [showIntro, showMaterials, showScores, showMusic];
 const indexableTranslated = translated.filter((route) => route !== 'pages/albums/so-in-love.html');
 const expected = [...locales.flatMap((locale) => translated.map((route) => `${locale}${route}`)), ...portugueseOnly, ...unlisted, '404.html'];
 const issues = [];
@@ -147,9 +148,17 @@ for (const route of unlisted) {
   const html = await fs.readFile(path.join(output, ...route.split('/')), 'utf8');
   const nav = html.match(/<nav\b[^>]*class="show-info-nav"[^>]*>([\s\S]*?)<\/nav>/iu)?.[1] ?? '';
   const links = [...nav.matchAll(/href="([^"]+)"/giu)].map((match) => match[1]);
-  if (links.join(',') !== [showIntro, showScores, showMaterials].map((item) => `/${item}`).join(',')) {
-    issues.push(`${route}: musician tabs must be Information, Lyrics & Scores, Promotion`);
+  if (links.join(',') !== [showIntro, showScores, showMaterials, showMusic].map((item) => `/${item}`).join(',')) {
+    issues.push(`${route}: musician tabs must be Information, Lyrics & Scores, Promotion, Music`);
   }
+}
+const musicPage = await fs.readFile(path.join(output, ...showMusic.split('/')), 'utf8');
+const musicAssets = [...musicPage.matchAll(/<button\b[^>]*\bdata-src="([^"]+\.mp3)"/giu)].map((match) => match[1]);
+if (new Set(musicAssets).size !== 13) issues.push('Show music must contain all 13 MP3s');
+if ([...musicPage.matchAll(/<button\b[^>]*class="track-action play-track"/giu)].length !== 13) issues.push('Every show audio must have a shared play button');
+if ([...musicPage.matchAll(/<audio\b[^>]*class="album-audio"/giu)].length !== 1) issues.push('Show music must use one shared album audio player');
+for (const asset of musicAssets) {
+  if (!musicPage.includes(`href="${asset}" download`)) issues.push(`Show audio needs download: ${asset}`);
 }
 if (!introPage.includes(`href="/${showMaterials}"`)) issues.push('Show intro must link to materials');
 if (!showPage.includes(`href="/${showIntro}"`)) issues.push('Show materials must link back to intro');

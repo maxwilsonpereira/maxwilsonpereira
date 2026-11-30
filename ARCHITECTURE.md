@@ -46,9 +46,10 @@ To add a fifth language, add its locale configuration, translation dictionary, m
 | Show information    | `/pages/infos-show.html`             | Portuguese only                            | Unlisted/noindex  |
 | Show materials      | `/pages/infos-show-21-dez/material-de-divulgacao.html` | Portuguese only | Unlisted/noindex |
 | Show scores and lyrics | `/pages/infos-show/letras-e-partituras.html` | Portuguese only | Unlisted/noindex |
+| Show music | `/pages/infos-show/musicas-mp3.html` | Portuguese only | Unlisted/noindex |
 
 Astro's file output keeps the legacy `.html` pages. `scripts/postbuild.mjs` places localized homepages at `/{locale}/index.html` and creates the exact canonical sitemap.
 
 ## Build safeguards
 
-`npm run build` runs localization checks, Astro diagnostics, static generation, URL-sensitive post-processing, and validation of 38 HTML documents. Validation covers required routes, titles, descriptions, canonicals, language tags, reciprocal hreflang, one H1, alt text, JSON-LD, local references, the support dialog's first-paint ordering, public control files, sitemap coverage, and navigation, unlisted pages, and downloads in the musicians' area. Concert PDFs live in `public/assets/show/letras-partituras/`; the ordered download catalogue lives in `src/data/show-scores.ts`.
+`npm run build` runs localization checks, Astro diagnostics, static generation, URL-sensitive post-processing, and validation of 39 HTML documents. Validation covers required routes, titles, descriptions, canonicals, language tags, reciprocal hreflang, one H1, alt text, JSON-LD, local references, the support dialog's first-paint ordering, public control files, sitemap coverage, and navigation, unlisted pages, and downloads in the musicians' area. Concert PDFs live in `public/assets/show/letras-partituras/`; the ordered download catalogue lives in `src/data/show-scores.ts`. Full-length concert MP3s live in `public/assets/show/mp3/`, with original filename descriptions and show ordering in `src/data/show-music.ts`; the shared `AudioTrackList.astro` provides playback, native audio controls, and downloads using the SO IN LOVE component and classes. `ShowInfoLayout.astro` supports a full-width slot for the album player chapter.

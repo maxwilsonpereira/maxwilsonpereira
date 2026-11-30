@@ -21,7 +21,7 @@ const seo = getSeo(route, locale);
 const canonical = urlFor(route, locale);
 const image = new URL(seo.image ?? '/assets/optimized/og-max-wilson.jpg', SITE_URL).href;
 const hasTranslations = (translatedRouteKeys as readonly RouteKey[]).includes(route);
-const isUnlisted = route === 'showInfo' || route === 'showMaterials' || route === 'showScores';
+const isUnlisted = route === 'showInfo' || route === 'showMaterials' || route === 'showScores' || route === 'showMusic';
 const schema = isUnlisted ? undefined : buildStructuredData(route, locale, seo);
 ---
 

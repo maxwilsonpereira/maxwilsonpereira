@@ -1,0 +1,29 @@
+---
+import ShowInfoLayout from '@/layouts/ShowInfoLayout.astro';
+import AudioTrackList from '@/components/AudioTrackList.astro';
+import { showMusic, showAudioPath } from '@/data/show-music';
+import type { Track } from '@/types';
+
+const tracks: Track[] = showMusic.flatMap((song) => song.tracks.map((track) => ({
+  number: String(song.number).padStart(2, '0'),
+  title: song.title,
+  artist: track.description,
+  src: showAudioPath(track.filename),
+})));
+---
+
+<ShowInfoLayout route="showMusic" title="Músicas (MP3)">
+  <p class="show-music-intro">Áudios de referência e instrumentais na ordem do repertório. As observações indicam os tons e as versões de cada arquivo.</p>
+  <section slot="full-width" class="content-section album-player-section" aria-label="Músicas do show">
+    <AudioTrackList {tracks} playLabel="Play" pauseLabel="Pausar" audioFallback="Seu navegador não suporta reprodução de áudio." downloadable downloadLabel="Baixar" wrapDescriptions />
+  </section>
+</ShowInfoLayout>
+
+<style>
+  .show-music-intro {
+    max-width: 68ch;
+    margin-bottom: var(--space-5);
+    font-size: 1rem;
+  }
+
+</style>

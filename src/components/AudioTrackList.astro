@@ -10,6 +10,7 @@ interface Props {
   previewSeconds?: number;
   enabledLimit?: number;
   unavailableLabel?: string;
+  wrapDescriptions?: boolean;
 }
 const {
   tracks,
@@ -21,6 +22,7 @@ const {
   previewSeconds,
   enabledLimit,
   unavailableLabel = 'Indisponível',
+  wrapDescriptions = false,
 } = Astro.props;
 ---
 <div class="audio-track-list" data-audio-player data-play-label={playLabel} data-pause-label={pauseLabel} data-preview-seconds={previewSeconds}>
@@ -31,7 +33,7 @@ const {
       return (
       <li class:list={['track-item', { 'is-disabled': unavailable }]}>
         <span class="track-number">{track.number}</span>
-        <div class="track-meta"><strong>{track.title}</strong><span>{track.artist}</span></div>
+        <div class:list={['track-meta', { 'track-meta--wrap': wrapDescriptions }]}><strong>{track.title}</strong><span>{track.artist}</span></div>
         <button class="track-action play-track" type="button" data-src={unavailable ? undefined : track.src} aria-label={`${unavailable ? unavailableLabel : playLabel}: ${track.title}`} disabled={unavailable} title={unavailable ? unavailableLabel : undefined}>{playLabel}</button>
         {downloadable && <a class="track-action" href={unavailable ? undefined : track.src} download={unavailable ? undefined : true} aria-label={`${unavailable ? unavailableLabel : downloadLabel}: ${track.title}`} aria-disabled={unavailable ? 'true' : undefined} tabindex={unavailable ? '-1' : undefined} title={unavailable ? unavailableLabel : undefined}>{downloadLabel}</a>}
       </li>

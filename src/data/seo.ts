@@ -78,6 +78,11 @@ const seoSource: Record<RouteKey, SeoData> = {
     description: 'Letras e partituras para os músicos do show.',
     noindex: true,
   },
+  showMusic: {
+    title: 'Músicas (MP3) | Eternas Canções',
+    description: 'Áudios de referência e instrumentais para os músicos do show.',
+    noindex: true,
+  },
 };
 
 export function getSeo(route: RouteKey, locale: Locale): SeoData {

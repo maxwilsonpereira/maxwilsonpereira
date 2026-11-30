@@ -776,15 +776,16 @@ h2.accent {
   font-weight: 600;
 }
 
-.content-section a:not(.primary-button):not(.button) {
+/* Audio download controls own their button colours and decoration. */
+.content-section a:not(.primary-button):not(.button):where(:not(.track-action)) {
   color: #ff7aa8;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.content-section a:not(.primary-button):not(.button):hover,
-.content-section a:not(.primary-button):not(.button):focus-visible {
+.content-section a:not(.primary-button):not(.button):where(:not(.track-action)):hover,
+.content-section a:not(.primary-button):not(.button):where(:not(.track-action)):focus-visible {
   color: #ffffff;
 }
 
@@ -1239,6 +1240,11 @@ h2.accent {
   margin-top: 3px;
   color: var(--text-muted);
   font-size: 0.84rem;
+}
+
+.track-meta--wrap span {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .track-action {

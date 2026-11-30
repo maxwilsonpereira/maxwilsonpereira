@@ -54,6 +54,7 @@ export const routes = {
   showInfo: 'pages/infos-show.html',
   showMaterials: 'pages/infos-show-21-dez/material-de-divulgacao.html',
   showScores: 'pages/infos-show/letras-e-partituras.html',
+  showMusic: 'pages/infos-show/musicas-mp3.html',
 } as const;
 
 export type RouteKey = keyof typeof routes;
