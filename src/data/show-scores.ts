@@ -37,7 +37,7 @@ export const showScores = [
     { label: 'Partitura · Il Divo', file: 'hero-il-divo.pdf' },
     { label: 'Letra', file: 'hero.pdf' },
   ] },
-  { number: 16, title: 'Libiamo, ne’ lieti calici', files: [
+  { number: 17, title: 'Libiamo, ne’ lieti calici', files: [
     { label: 'Partitura · La Traviata', file: 'libiamo-brindisi-la-traviata-verdi.pdf' },
     { label: 'Letra · Brindisi', file: 'brindisi.pdf' },
   ] },

@@ -1,6 +1,6 @@
 ---
 const repertoire = [
-  { title: 'Overture orquestra', note: 'Medley Musicais?', performers: 'Orquestra', duration: '4 min', key: '' },
+  { title: 'Overture orquestra', note: '', performers: 'Orquestra', duration: '4 min?', key: '' },
   { title: 'Some Enchanted Evening', note: '', performers: 'Solo · Max', duration: '3 min 30 s', key: 'C' },
   { title: 'The Way You Look Tonight', note: '', performers: 'Solo · Max', duration: '3 min 30 s', key: 'Eb' },
   { title: 'Eu Nunca Mais Vou te Esquecer', note: '', performers: 'Solo · Max', duration: '3 min 30 s', key: '' },
@@ -9,13 +9,14 @@ const repertoire = [
   { title: 'Tonight', note: 'West Side Story', performers: 'Dueto · Juliana e Geraldo', duration: '4 min', key: '' },
   { title: 'Nella Fantasia', note: '', performers: 'Solo · Juliana', duration: '4 min', key: '' },
   { title: 'Il Mondo', note: 'All Together', performers: 'Ensemble', duration: '4 min', key: 'D' },
-  { title: 'Intermezzo orquestra', note: 'Cinema Paradiso?', performers: 'Orquestra', duration: '4 min', key: '' },
+  { title: 'Intermezzo orquestra', note: 'Cinema Paradiso, já emendando no próximo número', performers: 'Orquestra', duration: '4 min?', key: '' },
   { title: 'The Phantom of the Opera', note: '', performers: 'Dueto · Juliana e Geraldo', duration: '3 min 30 s', key: '' },
   { title: 'All I Ask of You', note: '', performers: 'Dueto · Max e Juliana', duration: '3 min 30 s', key: '' },
   { title: 'Feeling Good', note: '', performers: 'Dueto · Max e Geraldo', duration: '4 min', key: 'Dm' },
   { title: 'Hero', note: '', performers: 'Ensemble', duration: '4 min', key: '' },
 ];
 const encores = [
+  { title: 'Love Me Tender', note: '', performers: 'Solo · Max ao piano', duration: '3 min', key: '' },
   { title: 'Eu Sei que Vou te Amar', note: '', performers: 'Dueto · Max e Sylvia', duration: '1 min 30 s', key: 'D' },
   { title: "Libiamo, ne’ lieti calici", note: 'La Traviata', performers: 'Ensemble', duration: '3 min', key: '' },
 ];
@@ -30,16 +31,17 @@ const groups = [
     <>
       {groupIndex === 1 && <p class="show-repertoire-pause">Fim do show · Agradecimentos</p>}
       <h2 id={group.id}>{group.title}</h2>
+      {groupIndex === 0 && <p>Aproximadamente 12 a 15 músicas, incluindo os três bis.</p>}
       <ol start={group.start} aria-labelledby={group.id}>
         {group.items.map((item, index) => (
           <li>
             <span class="show-repertoire-number" aria-hidden="true">{group.start + index}.</span>
             <div class="show-repertoire-song">
-              <strong class="show-repertoire-title">{item.title}</strong>{item.note && <> <span class="show-repertoire-note">({item.note})</span></>}
-              <span class="show-repertoire-divider" aria-hidden="true">|</span>
+              <strong class="show-repertoire-title">{group.id === 'show-encores-title' && `Bis ${index + 1}: `}{item.title}</strong>{item.note && <> <span class="show-repertoire-note">({item.note})</span></>}
+              {' '}<span class="show-repertoire-divider" aria-hidden="true">|</span>{' '}
               <span class="show-repertoire-performers">{item.performers}</span>
-              {item.key && <><span class="show-repertoire-divider" aria-hidden="true">|</span><span class="show-repertoire-key">Tom: {item.key}</span></>}
-              <span class="show-repertoire-divider" aria-hidden="true">|</span>
+              {item.key && <>{' '}<span class="show-repertoire-divider" aria-hidden="true">|</span>{' '}<span class="show-repertoire-key">Tom: {item.key}</span></>}
+              {' '}<span class="show-repertoire-divider" aria-hidden="true">|</span>{' '}
               <span class="show-repertoire-duration">{item.duration}</span>
             </div>
           </li>
@@ -47,7 +49,7 @@ const groups = [
       </ol>
     </>
   ))}
-  <p class="show-repertoire-total"><span>Duração total <small>sem as falas</small></span><strong>57 min</strong></p>
+  <p class="show-repertoire-total"><span>Duração total aproximada <small>sem as falas</small></span><strong>60 min</strong></p>
 </section>
 
 <style>
@@ -96,6 +98,7 @@ const groups = [
 
   .show-repertoire-song {
     font-size: 1rem;
+    overflow-wrap: anywhere;
   }
 
   .show-repertoire-divider {
@@ -107,12 +110,6 @@ const groups = [
   .show-repertoire-performers {
     color: var(--color-bordeaux);
     font-weight: 600;
-  }
-
-  .show-repertoire-performers,
-  .show-repertoire-key,
-  .show-repertoire-duration {
-    white-space: nowrap;
   }
 
   .show-repertoire-pause {

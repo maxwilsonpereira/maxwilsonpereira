@@ -43,7 +43,7 @@ The deployable site is generated in `dist/`. Do not edit `dist/` or recreate gen
 - `/pages/albums/so-in-love.html` - SO IN LOVE download
 - `/pages/apoio-pix.html` - PIX support
 - `/pages/albums/so-in-love-pix.html` - SO IN LOVE purchase
-- `/pages/infos-show-21-dez.html` - Show information
+- `/pages/infos-show.html` - Show information
 - `/404.html` - 404 page
 
 Available in English, Spanish, and German: `/en/`, `/es/`, `/de/`, plus the localized versions of Biography, Concert, Albums, Videos, Tenori Amici, QUATTRO, and SO IN LOVE.

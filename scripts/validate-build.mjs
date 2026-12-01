@@ -18,7 +18,7 @@ const portugueseOnly = [
   'pages/albums/so-in-love-pix.html',
 ];
 const showIntro = 'pages/infos-show.html';
-const showMaterials = 'pages/infos-show-21-dez/material-de-divulgacao.html';
+const showMaterials = 'pages/infos-show/material-de-divulgacao.html';
 const showScores = 'pages/infos-show/letras-e-partituras.html';
 const showMusic = 'pages/infos-show/musicas-mp3.html';
 const unlisted = [showIntro, showMaterials, showScores, showMusic];
@@ -134,6 +134,7 @@ if (showPage.includes('class="hero-bg"')) issues.push('Unlisted show route must 
 }
 if (await exists(path.join(output, 'pages', 'infos-show-21-dezembre.html'))) issues.push('Old show route must not exist');
 if (await exists(path.join(output, 'pages', 'infos-show-21-dez.html'))) issues.push('Renamed show route must not exist at its old URL');
+if (await exists(path.join(output, 'pages', 'infos-show-21-dez'))) issues.push('Renamed show materials directory must not exist at its old URL');
 const introPage = await fs.readFile(path.join(output, ...showIntro.split('/')), 'utf8');
 const showPage = await fs.readFile(path.join(output, ...showMaterials.split('/')), 'utf8');
 const scoresPage = await fs.readFile(path.join(output, ...showScores.split('/')), 'utf8');

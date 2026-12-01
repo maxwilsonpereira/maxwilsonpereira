@@ -9,10 +9,10 @@ interface Props {
 }
 const { route, title, titleAccent } = Astro.props;
 const sections = [
-  { route: 'showInfo', label: 'Informações' },
-  { route: 'showScores', label: 'Letras & Partituras' },
-  { route: 'showMaterials', label: 'Divulgação' },
-  { route: 'showMusic', label: 'Músicas (MP3)' },
+  { route: 'showInfo', label: 'Informações', mobileLabel: 'Infos' },
+  { route: 'showScores', label: 'Letras & Partituras', mobileLabel: 'PDFs' },
+  { route: 'showMaterials', label: 'Divulgação', mobileLabel: 'Mídia' },
+  { route: 'showMusic', label: 'Músicas (MP3)', mobileLabel: 'MP3' },
 ] as const;
 ---
 
@@ -21,7 +21,10 @@ const sections = [
     <div class="show-info-content">
       <nav class="show-info-nav" aria-label="Área dos músicos">
         {sections.map((section) => (
-          <a href={pathFor(section.route)} aria-current={route === section.route ? 'page' : undefined}>{section.label}</a>
+          <a href={pathFor(section.route)} aria-current={route === section.route ? 'page' : undefined}>
+            <span class="show-info-label-mobile">{section.mobileLabel}</span>
+            <span class="show-info-label-full">{section.label}</span>
+          </a>
         ))}
       </nav>
       <section aria-labelledby="show-info-title">
@@ -79,6 +82,24 @@ const sections = [
     font-weight: 600;
     line-height: 1.4;
     text-decoration: none;
+  }
+
+  .show-info-label-mobile {
+    display: inline;
+  }
+
+  .show-info-label-full {
+    display: none;
+  }
+
+  @media (min-width: 48rem) {
+    .show-info-label-mobile {
+      display: none;
+    }
+
+    .show-info-label-full {
+      display: inline;
+    }
   }
 
   .show-info-nav a[aria-current='page'],

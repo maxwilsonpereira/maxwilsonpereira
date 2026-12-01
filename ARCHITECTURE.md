@@ -44,7 +44,7 @@ To add a fifth language, add its locale configuration, translation dictionary, m
 | SO IN LOVE purchase | `/pages/albums/so-in-love-pix.html` | Portuguese only                            | Preserved         |
 | SO IN LOVE download | `/pages/albums/so-in-love.html`     | `/{locale}/pages/albums/so-in-love.html`   | Protected/noindex |
 | Show information    | `/pages/infos-show.html`             | Portuguese only                            | Unlisted/noindex  |
-| Show materials      | `/pages/infos-show-21-dez/material-de-divulgacao.html` | Portuguese only | Unlisted/noindex |
+| Show materials      | `/pages/infos-show/material-de-divulgacao.html` | Portuguese only | Unlisted/noindex |
 | Show scores and lyrics | `/pages/infos-show/letras-e-partituras.html` | Portuguese only | Unlisted/noindex |
 | Show music | `/pages/infos-show/musicas-mp3.html` | Portuguese only | Unlisted/noindex |
 

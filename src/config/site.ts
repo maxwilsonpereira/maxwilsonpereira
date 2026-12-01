@@ -52,7 +52,7 @@ export const routes = {
   soInLovePurchase: 'pages/albums/so-in-love-pix.html',
   soInLoveDownload: 'pages/albums/so-in-love.html',
   showInfo: 'pages/infos-show.html',
-  showMaterials: 'pages/infos-show-21-dez/material-de-divulgacao.html',
+  showMaterials: 'pages/infos-show/material-de-divulgacao.html',
   showScores: 'pages/infos-show/letras-e-partituras.html',
   showMusic: 'pages/infos-show/musicas-mp3.html',
 } as const;
