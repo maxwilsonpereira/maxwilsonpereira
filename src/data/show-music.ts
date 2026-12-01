@@ -23,11 +23,11 @@ export const showMusic = [
   { number: 14, title: 'Hero', tracks: [
     { description: 'Instrumental (G)', filename: 'Hero - Instrumental (G).mp3' },
   ] },
-  { number: 16, title: 'Eu Sei que Vou te Amar', tracks: [
+  { number: 15, title: 'Eu Sei que Vou te Amar', tracks: [
     { description: '(D) - Silvia e Max', filename: 'Eu sei que vou te amar (D) - Silvia e Max.mp3' },
     { description: 'Instrumental (D)', filename: 'Eu sei que vou te amar - Instrumental (D).mp3' },
   ] },
-  { number: 17, title: 'Libiamo, ne’ lieti calici', tracks: [
+  { number: 16, title: 'Libiamo, ne’ lieti calici', tracks: [
     { description: '(La Traviata) - Instrumental', filename: 'Libiamo nei lieti calici (La Traviata) - Instrumental .mp3' },
   ] },
 ];

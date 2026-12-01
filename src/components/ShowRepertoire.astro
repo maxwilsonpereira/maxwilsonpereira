@@ -16,7 +16,6 @@ const repertoire = [
   { title: 'Hero', note: '', performers: 'Ensemble', duration: '4 min', key: '' },
 ];
 const encores = [
-  { title: 'Love Me Tender', note: '', performers: 'Solo · Max ao piano', duration: '3 min', key: '' },
   { title: 'Eu Sei que Vou te Amar', note: '', performers: 'Dueto · Max e Sylvia', duration: '1 min 30 s', key: 'D' },
   { title: "Libiamo, ne’ lieti calici", note: 'La Traviata', performers: 'Ensemble', duration: '3 min', key: '' },
 ];
@@ -31,7 +30,7 @@ const groups = [
     <>
       {groupIndex === 1 && <p class="show-repertoire-pause">Fim do show · Agradecimentos</p>}
       <h2 id={group.id}>{group.title}</h2>
-      {groupIndex === 0 && <p>Aproximadamente 12 a 15 músicas, incluindo os três bis.</p>}
+      {groupIndex === 0 && <p>Aproximadamente 12 a 15 músicas, incluindo os dois bis.</p>}
       <ol start={group.start} aria-labelledby={group.id}>
         {group.items.map((item, index) => (
           <li>
@@ -49,7 +48,7 @@ const groups = [
       </ol>
     </>
   ))}
-  <p class="show-repertoire-total"><span>Duração total aproximada <small>sem as falas</small></span><strong>60 min</strong></p>
+  <p class="show-repertoire-total"><span>Duração total aproximada <small>sem as falas</small></span><strong>57 min</strong></p>
 </section>
 
 <style>
