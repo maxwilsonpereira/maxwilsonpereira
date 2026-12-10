@@ -6,12 +6,18 @@ import { concertEvent } from '@/config/site';
 
 <ShowInfoLayout route="showInfo" title="Informações do show">
   <div class="show-intro">
-    <p><time datetime={concertEvent.startDate}>{concertEvent.dateLabel}, às {concertEvent.timeLabel}</time><br />{concertEvent.venue} · {concertEvent.venueDetail}, {concertEvent.city}</p>
+    <p><time class="show-info-highlight" datetime={concertEvent.startDate}>{concertEvent.dateLabel}, às {concertEvent.timeLabel}</time><br />{concertEvent.venue} · {concertEvent.venueDetail}, {concertEvent.city}</p>
     <section class="show-rehearsals" aria-labelledby="show-rehearsals-title">
       <h2 id="show-rehearsals-title">Datas dos ensaios</h2>
       <ul>
-        <li><strong>17 de dezembro · Quinta-feira</strong><span>14:00 às 17:00</span></li>
-        <li><strong>19 de dezembro · Sábado</strong><span>09:00 às 12:00</span></li>
+        <li>
+          <strong class="show-rehearsal-date">17 de dezembro · quinta-feira</strong><span class="show-rehearsal-accent show-rehearsal-time">Das 14h às 17h</span>
+          <div class="show-rehearsal-location"><strong class="show-info-highlight">Estúdio Boemia — Sala B</strong><br />Praça São Salvador, 1, sobrado — Laranjeiras, Rio de Janeiro — RJ, CEP 22231-170, Brasil</div>
+        </li>
+        <li>
+          <strong class="show-rehearsal-date">19 de dezembro · sábado</strong><span class="show-rehearsal-accent show-rehearsal-time">Das 9h às 12h</span>
+          <div class="show-rehearsal-location"><strong class="show-info-highlight">Local a definir</strong></div>
+        </li>
       </ul>
     </section>
     <section class="show-tickets" aria-labelledby="show-tickets-title">
@@ -27,8 +33,10 @@ import { concertEvent } from '@/config/site';
     max-width: 68ch;
   }
 
-  .show-intro time {
+  .show-info-highlight {
     color: var(--color-bordeaux);
+    font-family: var(--font-body);
+    font-size: var(--editorial-prose-size);
     font-weight: 600;
   }
 
@@ -63,16 +71,23 @@ import { concertEvent } from '@/config/site';
     line-height: 1.5;
   }
 
-  .show-rehearsals strong {
+  .show-rehearsal-date {
     color: var(--color-ink);
     font-weight: 600;
   }
 
-  .show-rehearsals li span {
+  .show-rehearsal-accent {
     color: var(--color-bordeaux);
     font-weight: 600;
+  }
+
+  .show-rehearsal-time {
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
+  }
+
+  .show-rehearsal-location {
+    flex-basis: 100%;
   }
 
   .show-ticket-url,
