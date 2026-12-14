@@ -1,7 +1,8 @@
 ---
 import ShowInfoLayout from '@/layouts/ShowInfoLayout.astro';
 import ShowFileActions from '@/components/ShowFileActions.astro';
-import { showScores, completeLyrics, additionalScore } from '@/data/show-scores';
+import ShowSongReference from '@/components/ShowSongReference.astro';
+import { showScores, completeLyrics } from '@/data/show-scores';
 ---
 
 <ShowInfoLayout route="showScores" title="Letras & Partituras">
@@ -10,11 +11,13 @@ import { showScores, completeLyrics, additionalScore } from '@/data/show-scores'
       <div><h2>Letras Max Wilson</h2></div>
       <ShowFileActions file={completeLyrics} label="Letras Max Wilson" />
     </div>
-    <p class="show-scores-intro">Arquivos disponíveis na ordem do repertório. A numeração corresponde às músicas do show.</p>
+    <p class="show-scores-intro">Arquivos disponíveis na ordem do repertório atualizado. A numeração corresponde às músicas do show. O caderno Letras Max Wilson reúne as letras disponíveis de Max; as letras de Somewhere e Hero incluem a divisão de vozes com Juliana.</p>
     <ol class="show-scores-list" role="list" aria-label="Arquivos por música">
       {showScores.map((song) => (
         <li value={song.number}>
           <h2><span class="show-scores-number" aria-hidden="true">{song.number}.</span> {song.title}</h2>
+          <ShowSongReference title={song.title} />
+          {song.note && <p class="show-scores-intro">{song.note}</p>}
           {song.files.map((file) => (
             <div class="show-scores-file">
               <span>{file.label}</span>
@@ -24,10 +27,6 @@ import { showScores, completeLyrics, additionalScore } from '@/data/show-scores'
         </li>
       ))}
     </ol>
-    <section class="show-scores-additional" aria-labelledby="additional-scores-title">
-      <h2 id="additional-scores-title">Material adicional</h2>
-      <div class="show-scores-file"><span>Non ti Scordar di me · Partitura</span><ShowFileActions file={additionalScore} label="Non ti Scordar di me — Partitura" /></div>
-    </section>
   </div>
 </ShowInfoLayout>
 
@@ -94,12 +93,4 @@ import { showScores, completeLyrics, additionalScore } from '@/data/show-scores'
     font-size: 1rem;
   }
 
-  .show-scores-additional {
-    margin-top: var(--space-7);
-  }
-
-  .show-scores-additional h2 {
-    margin-bottom: var(--space-3);
-    color: var(--color-bordeaux);
-  }
 </style>

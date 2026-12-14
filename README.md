@@ -1,3 +1,28 @@
+## COMMANDS
+
+```bash
+nvm use
+npm install
+npm run dev
+```
+
+## Website pages
+
+- `/` - Home (Portuguese)
+- `/pages/biografia.html` - Biography
+- `/pages/concerto.html` - Concert
+- `/pages/albums.html` - Albums
+- `/pages/videos.html` - Videos
+- `/pages/albums/tenori-amici.html` - Tenori Amici
+- `/pages/albums/quattro-sony.html` - QUATTRO
+- `/pages/albums/so-in-love.html` - SO IN LOVE download
+- `/pages/apoio-pix.html` - PIX support
+- `/pages/albums/so-in-love-pix.html` - SO IN LOVE purchase
+- `/pages/infos-show.html` - Show information
+- `/404.html` - 404 page
+
+Available in English, Spanish, and German: `/en/`, `/es/`, `/de/`, plus the localized versions of Biography, Concert, Albums, Videos, Tenori Amici, QUATTRO, and SO IN LOVE.
+
 ### HOW TO START THE APPLICATION
 
 - On Cursor Console:
@@ -30,23 +55,6 @@ npm run audit:assets
 ```
 
 The deployable site is generated in `dist/`. Do not edit `dist/` or recreate generated language HTML in the repository root.
-
-## Website pages
-
-- `/` - Home (Portuguese)
-- `/pages/biografia.html` - Biography
-- `/pages/concerto.html` - Concert
-- `/pages/albums.html` - Albums
-- `/pages/videos.html` - Videos
-- `/pages/albums/tenori-amici.html` - Tenori Amici
-- `/pages/albums/quattro-sony.html` - QUATTRO
-- `/pages/albums/so-in-love.html` - SO IN LOVE download
-- `/pages/apoio-pix.html` - PIX support
-- `/pages/albums/so-in-love-pix.html` - SO IN LOVE purchase
-- `/pages/infos-show.html` - Show information
-- `/404.html` - 404 page
-
-Available in English, Spanish, and German: `/en/`, `/es/`, `/de/`, plus the localized versions of Biography, Concert, Albums, Videos, Tenori Amici, QUATTRO, and SO IN LOVE.
 
 ## Documentation
 

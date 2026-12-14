@@ -1,48 +1,46 @@
-export const showScores = [
+interface ShowScore {
+  number?: number;
+  title: string;
+  files: { label: string; file: string }[];
+  note?: string;
+}
+
+export const showScores: ShowScore[] = [
   { number: 2, title: 'Some Enchanted Evening', files: [
     { label: 'Partitura · Tom C', file: 'some-enchanted-evening-c.pdf' },
   ] },
   { number: 3, title: 'The Way You Look Tonight', files: [
     { label: 'Partitura · Tom Eb', file: 'the-way-you-look-tonight-eb.pdf' },
-    { label: 'Partitura · Tom F (alternativa)', file: 'the-way-you-look-tonight-f.pdf' },
   ] },
   { number: 6, title: 'Somewhere', files: [
     { label: 'Partitura · Tom F', file: 'somewhere-west-side-story-il-divo-f.pdf' },
-    { label: 'Letra', file: 'somewhere.pdf' },
+    { label: 'Letra · Max e Juliana', file: 'somewhere.pdf' },
   ] },
-  { number: 7, title: 'Let Me Fall', files: [
-    { label: 'Partitura · Josh Groban', file: 'let-me-fall-josh-groban.pdf' },
-  ] },
-  { number: 8, title: 'Tonight', files: [
-    { label: 'Partitura · West Side Story', file: 'tonight-west-side-story.pdf' },
-  ] },
-  { number: 9, title: 'Nella Fantasia', files: [
+  { number: 7, title: 'Nella Fantasia', files: [
     { label: 'Partitura · Il Divo', file: 'nella-fantasia-il-divo.pdf' },
   ] },
-  { number: 10, title: 'Il Mondo', files: [
-    { label: 'Partitura · Tom D', file: 'il-mondo-g-meccia-e-sbriccoli-c-pes-i-greco-d.pdf' },
-    { label: 'Letra', file: 'il-mondo.pdf' },
+  { number: 8, title: 'Hero', files: [
+    { label: 'Partitura · Il Divo', file: 'hero-il-divo.pdf' },
+    { label: 'Letra · Max e Juliana', file: 'hero.pdf' },
   ] },
-  { number: 12, title: 'The Phantom of the Opera', files: [
-    { label: 'Partitura · Dueto', file: 'the-phantom-of-the-opera-duet-andrew-lloyd-webber.pdf' },
+  { number: 10, title: 'She', files: [
+    { label: 'Letra · Tom do show: Db', file: 'she-letra.pdf' },
   ] },
-  { number: 13, title: 'All I Ask of You', files: [
+  { number: 11, title: 'Now We Are Free', files: [
+    { label: 'Partitura · Gladiator (Hans Zimmer)', file: 'now-we-are-free-gladiator-hans-zimmer.pdf' },
+  ] },
+  { number: 12, title: 'Think Of Me', files: [
+    { label: 'Partitura · The Phantom of the Opera', file: 'think-of-me-phantom-of-the-opera.pdf' },
+  ] },
+  { number: 13, title: 'All I Ask Of You', note: 'Também no bis, número 18.', files: [
     { label: 'Partitura', file: 'all-i-ask-of-you.pdf' },
   ] },
-  { number: 14, title: 'Feeling Good', files: [
-    { label: 'Partitura · Tom Dm', file: 'feeling-good-michael-buble-dm.pdf' },
-    { label: 'Letra', file: 'feeling-good.pdf' },
-  ] },
-  { number: 15, title: 'Hero', files: [
-    { label: 'Partitura · Il Divo', file: 'hero-il-divo.pdf' },
-    { label: 'Letra', file: 'hero.pdf' },
-  ] },
-  { number: 17, title: 'Libiamo, ne’ lieti calici', files: [
-    { label: 'Partitura · La Traviata', file: 'libiamo-brindisi-la-traviata-verdi.pdf' },
-    { label: 'Letra · Brindisi', file: 'brindisi.pdf' },
+  { number: 17, title: 'My Way', files: [
+    { label: 'Partitura · Mi bemol maior (Eb) · Tom do show', file: 'my-way-eb.pdf' },
+    { label: 'Letra · Tom do show: Eb maior', file: 'my-way-letra.pdf' },
   ] },
 ];
 
 export const completeLyrics = 'show-max-letras-lyrics.pdf';
-export const additionalScore = 'non-ti-scordar-di-me.pdf';
+
 export const scoreAssetPath = (file: string) => `/assets/show/letras-partituras/${file}`;

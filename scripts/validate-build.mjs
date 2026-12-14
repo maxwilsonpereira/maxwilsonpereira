@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { showScores as showScoreCatalogue, completeLyrics, scoreAssetPath } from '../src/data/show-scores.ts';
 
 const output = path.resolve('dist');
 const locales = ['', 'en/', 'es/', 'de/'];
@@ -139,7 +140,11 @@ const introPage = await fs.readFile(path.join(output, ...showIntro.split('/')), 
 const showPage = await fs.readFile(path.join(output, ...showMaterials.split('/')), 'utf8');
 const scoresPage = await fs.readFile(path.join(output, ...showScores.split('/')), 'utf8');
 const scoreFiles = [...new Set([...scoresPage.matchAll(/href="(\/assets\/show\/letras-partituras\/[^"]+\.pdf)"/giu)].map((match) => match[1]))];
-if (scoreFiles.length !== 20) issues.push('Show scores must link to all 20 PDFs');
+const expectedScoreFiles = [completeLyrics, ...showScoreCatalogue.flatMap((song) => song.files.map((file) => file.file))];
+for (const file of expectedScoreFiles) {
+  if (!scoreFiles.includes(scoreAssetPath(file))) issues.push(`Show scores must link to repertoire PDF: ${file}`);
+}
+if (scoreFiles.length !== new Set(expectedScoreFiles).size) issues.push('Show scores must only link to repertoire PDFs');
 for (const asset of scoreFiles) {
   if (!scoresPage.includes(`href="${asset}" target="_blank"`) || !scoresPage.includes(`href="${asset}" download=`)) {
     issues.push(`Show score needs preview and download: ${asset}`);

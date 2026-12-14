@@ -1,0 +1,44 @@
+---
+import { songReferences, myWayNotice } from '@/data/show-repertoire';
+interface Props { title: string; }
+const { title } = Astro.props;
+const reference = songReferences[title];
+---
+
+{reference && (
+  <div class="show-song-reference">
+    {title === 'My Way' && <p class="show-song-notice"><strong>{myWayNotice}</strong></p>}
+    <a href={reference} target="_blank" rel="noopener external" aria-label={`Vídeo de referência · ${title} (nova aba)`}>Vídeo de referência · {title}</a>
+  </div>
+)}
+
+<style>
+  .show-song-reference {
+    margin-top: var(--space-2);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .show-song-notice {
+    margin: 0 0 var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-inline-start: 3px solid var(--color-bordeaux);
+    color: var(--color-bordeaux);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-bordeaux);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover,
+  a:focus-visible {
+    color: var(--color-ink);
+  }
+</style>
