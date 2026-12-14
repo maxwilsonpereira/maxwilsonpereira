@@ -24,6 +24,7 @@ export const showScores: ShowScore[] = [
     { label: 'Letra · Max e Juliana', file: 'hero.pdf' },
   ] },
   { number: 10, title: 'She', files: [
+    { label: 'Partitura · Tom Db', file: 'she-elvis-costello-db.pdf' },
     { label: 'Letra · Tom do show: Db', file: 'she-letra.pdf' },
   ] },
   { number: 11, title: 'Now We Are Free', files: [
