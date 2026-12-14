@@ -25,7 +25,6 @@ export const showScores: ShowScore[] = [
   ] },
   { number: 10, title: 'She', files: [
     { label: 'Partitura · Tom Db', file: 'she-elvis-costello-db.pdf' },
-    { label: 'Letra · Tom do show: Db', file: 'she-letra.pdf' },
   ] },
   { number: 11, title: 'Now We Are Free', files: [
     { label: 'Partitura · Gladiator (Hans Zimmer)', file: 'now-we-are-free-gladiator-hans-zimmer.pdf' },
