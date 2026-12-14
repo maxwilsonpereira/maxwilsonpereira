@@ -2,19 +2,22 @@
 import { songReferences, myWayNotice } from '@/data/show-repertoire';
 import ShowSongNotice from '@/components/ShowSongNotice.astro';
 import { pathFor } from '@/config/site';
+import { getShowAudioReference, showAudioTrackId } from '@/data/show-music';
 interface Props { title: string; }
 const { title } = Astro.props;
-const isAiSeEuTePego = title === 'Ai Se Eu Te Pego';
-const reference = isAiSeEuTePego ? `${pathFor('showMusic')}#show-music-player` : songReferences[title];
+const audioReference = getShowAudioReference(title);
+const audioUrl = audioReference ? `${pathFor('showMusic')}#${showAudioTrackId(audioReference.track.filename)}` : undefined;
+const videoUrl = songReferences[title];
 ---
 
-{reference && (
+{(audioReference || videoUrl) && (
   <div class="show-song-reference">
     {title === 'My Way' && <ShowSongNotice message={myWayNotice} />}
-    {isAiSeEuTePego ? (
-      <a href={reference}>Ouvir áudio de referência · {title}</a>
-    ) : (
-      <a href={reference} target="_blank" rel="noopener external" aria-label={`Vídeo de referência · ${title} (nova aba)`}>Vídeo de referência · {title}</a>
+    {audioReference && (
+      <a href={audioUrl}>Ouvir áudio de referência · {title} · {audioReference.instrumental ? 'Instrumental' : 'Com voz'}</a>
+    )}
+    {videoUrl && (
+      <a href={videoUrl} target="_blank" rel="noopener external" aria-label={`Vídeo de referência · ${title} (nova aba)`}>Vídeo de referência · {title}</a>
     )}
   </div>
 )}

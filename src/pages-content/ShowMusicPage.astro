@@ -1,12 +1,13 @@
 ---
 import ShowInfoLayout from '@/layouts/ShowInfoLayout.astro';
 import AudioTrackList from '@/components/AudioTrackList.astro';
-import { showMusic, showAudioPath } from '@/data/show-music';
+import { showMusic, showAudioPath, showAudioTrackId } from '@/data/show-music';
 import type { Track } from '@/types';
 import ShowSongNotice from '@/components/ShowSongNotice.astro';
 import { aiSeEuTePegoNotice, aiSeEuTePegoScoreNotice } from '@/data/show-repertoire';
 
 const tracks: Track[] = showMusic.flatMap((song) => song.tracks.map((track) => ({
+  id: showAudioTrackId(track.filename),
   number: String(song.number).padStart(2, '0'),
   title: song.title,
   artist: track.description,

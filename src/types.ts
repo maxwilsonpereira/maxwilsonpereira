@@ -20,6 +20,7 @@ export interface PageDefinition {
 }
 
 export interface Track {
+  id?: string;
   number: string;
   title: string;
   artist: string;

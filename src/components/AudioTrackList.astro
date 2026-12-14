@@ -31,7 +31,7 @@ const {
     {tracks.map((track, index) => {
       const unavailable = enabledLimit !== undefined && index >= enabledLimit;
       return (
-      <li class:list={['track-item', { 'is-disabled': unavailable }]}>
+      <li id={track.id} class:list={['track-item', { 'is-disabled': unavailable }]}>
         <span class="track-number">{track.number}</span>
         <div class:list={['track-meta', { 'track-meta--wrap': wrapDescriptions }]}><strong>{track.title}</strong><span>{track.artist}</span></div>
         <button class="track-action play-track" type="button" data-src={unavailable ? undefined : track.src} aria-label={`${unavailable ? unavailableLabel : playLabel}: ${track.title}`} disabled={unavailable} title={unavailable ? unavailableLabel : undefined}>{playLabel}</button>

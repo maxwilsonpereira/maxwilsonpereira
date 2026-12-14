@@ -31,3 +31,12 @@ export const showAudioPath = (filename: string) => '/assets/show/mp3/' + filenam
   .replace(/\.mp3$/i, '')
   .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
   .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.mp3';
+
+export const showAudioTrackId = (filename: string) => 'show-track-' + showAudioPath(filename).split('/').pop()!.replace(/\.mp3$/, '');
+
+export const getShowAudioReference = (title: string) => {
+  const song = showMusic.find((song) => song.title.toLowerCase() === title.toLowerCase());
+  if (!song) return undefined;
+  const instrumental = song.tracks.find((track) => /instrumental/i.test(track.description));
+  return { track: instrumental ?? song.tracks[0], instrumental: Boolean(instrumental) };
+};
