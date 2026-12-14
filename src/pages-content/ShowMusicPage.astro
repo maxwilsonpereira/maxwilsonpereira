@@ -16,7 +16,7 @@ const tracks: Track[] = showMusic.flatMap((song) => song.tracks.map((track) => (
 
 <ShowInfoLayout route="showMusic" title="Músicas (MP3)">
   <p class="show-music-intro">Áudios de referência e instrumentais na ordem do repertório. As observações indicam os tons e as versões de cada arquivo.</p>
-  <h2>Ai Se Eu Te Pego · Referência</h2>
+  <h2 class="show-music-reference-title">Ai Se Eu Te Pego · Referência</h2>
   <ShowSongNotice message={aiSeEuTePegoNotice} />
   <p class="show-music-intro">{aiSeEuTePegoScoreNotice}</p>
   <section id="show-music-player" slot="full-width" class="content-section album-player-section" aria-label="Músicas do show">
@@ -25,6 +25,16 @@ const tracks: Track[] = showMusic.flatMap((song) => song.tracks.map((track) => (
 </ShowInfoLayout>
 
 <style>
+  .show-music-reference-title {
+    margin: 0 0 var(--space-3);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--editorial-prose-size);
+    font-weight: 700;
+    letter-spacing: normal;
+    line-height: 1.4;
+  }
+
   .show-music-intro {
     max-width: 68ch;
     margin-bottom: var(--space-5);
