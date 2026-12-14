@@ -1,0 +1,18 @@
+---
+interface Props { message: string; }
+const { message } = Astro.props;
+---
+
+<p class="show-song-notice"><strong>{message}</strong></p>
+
+<style>
+  .show-song-notice {
+    margin-block: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-inline-start: 3px solid var(--color-bordeaux);
+    color: var(--color-bordeaux);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+</style>

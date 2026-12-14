@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { showScores as showScoreCatalogue, completeLyrics, scoreAssetPath } from '../src/data/show-scores.ts';
+import { showMusic as showMusicCatalogue, showAudioPath } from '../src/data/show-music.ts';
 
 const output = path.resolve('dist');
 const locales = ['', 'en/', 'es/', 'de/'];
@@ -160,8 +161,9 @@ for (const route of unlisted) {
 }
 const musicPage = await fs.readFile(path.join(output, ...showMusic.split('/')), 'utf8');
 const musicAssets = [...musicPage.matchAll(/<button\b[^>]*\bdata-src="([^"]+\.mp3)"/giu)].map((match) => match[1]);
-if (new Set(musicAssets).size !== 13) issues.push('Show music must contain all 13 MP3s');
-if ([...musicPage.matchAll(/<button\b[^>]*class="track-action play-track"/giu)].length !== 13) issues.push('Every show audio must have a shared play button');
+const expectedMusicAssets = showMusicCatalogue.flatMap((song) => song.tracks.map((track) => showAudioPath(track.filename)));
+if (new Set(musicAssets).size !== new Set(expectedMusicAssets).size || expectedMusicAssets.some((asset) => !musicAssets.includes(asset))) issues.push('Show music must contain all catalogue MP3s');
+if ([...musicPage.matchAll(/<button\b[^>]*class="track-action play-track"/giu)].length !== expectedMusicAssets.length) issues.push('Every show audio must have a shared play button');
 if ([...musicPage.matchAll(/<audio\b[^>]*class="album-audio"/giu)].length !== 1) issues.push('Show music must use one shared album audio player');
 for (const asset of musicAssets) {
   if (!musicPage.includes(`href="${asset}" download`)) issues.push(`Show audio needs download: ${asset}`);

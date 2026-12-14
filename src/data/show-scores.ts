@@ -1,11 +1,14 @@
+import { repertoire, encores, aiSeEuTePegoScoreNotice } from './show-repertoire.ts';
+
 interface ShowScore {
-  number?: number;
+  number: number;
   title: string;
   files: { label: string; file: string }[];
   note?: string;
+  unavailableNotice?: string;
 }
 
-export const showScores: ShowScore[] = [
+const availableScores: ShowScore[] = [
   { number: 2, title: 'Some Enchanted Evening', files: [
     { label: 'Partitura · Tom C', file: 'some-enchanted-evening-c.pdf' },
   ] },
@@ -40,6 +43,19 @@ export const showScores: ShowScore[] = [
     { label: 'Letra · Tom do show: Eb maior', file: 'my-way-letra.pdf' },
   ] },
 ];
+
+export const showScores: ShowScore[] = [...repertoire, ...encores].map((song, index) => {
+  const available = availableScores.find((score) => score.title === song.title);
+  return {
+    ...available,
+    number: index + 1,
+    title: song.title,
+    files: available?.files ?? [],
+    note: index >= repertoire.length ? 'Bis · mesma partitura do número 13.' : available?.note,
+    unavailableNotice: available ? undefined : song.title === 'Ai Se Eu Te Pego'
+      ? aiSeEuTePegoScoreNotice : 'Partitura não disponível.',
+  };
+});
 
 export const completeLyrics = 'show-max-letras-lyrics.pdf';
 
