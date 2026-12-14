@@ -8,6 +8,9 @@ const { title } = Astro.props;
 const audioReference = getShowAudioReference(title);
 const audioUrl = audioReference ? `${pathFor('showMusic')}#${showAudioTrackId(audioReference.track.filename)}` : undefined;
 const videoUrl = songReferences[title];
+const videoLabel = title === 'Now We Are Free'
+  ? 'Vídeo de referência · Juliana gostaria de cantar exatamente esta versão de Now We Are Free.'
+  : `Vídeo de referência · ${title}`;
 ---
 
 {(audioReference || videoUrl) && (
@@ -17,7 +20,7 @@ const videoUrl = songReferences[title];
       <a href={audioUrl}>Ouvir áudio de referência · {title} · {audioReference.instrumental ? 'Instrumental' : 'Com voz'}</a>
     )}
     {videoUrl && (
-      <a href={videoUrl} target="_blank" rel="noopener external" aria-label={`Vídeo de referência · ${title} (nova aba)`}>Vídeo de referência · {title}</a>
+      <a href={videoUrl} target="_blank" rel="noopener external" aria-label={`${videoLabel} (nova aba)`}>{videoLabel}</a>
     )}
   </div>
 )}
