@@ -21,7 +21,7 @@ const groups = [
           <li>
             <span class="show-repertoire-number" aria-hidden="true">{group.start + index}.</span>
             <div class="show-repertoire-song">
-              <strong class="show-repertoire-title">{group.id === 'show-encores-title' && `Bis ${index + 1}: `}{item.title}</strong>{item.note && <> <span class="show-repertoire-note">({item.note})</span></>}
+              <strong class="show-repertoire-title">{group.id === 'show-encores-title' && 'Bis: '}{item.title}</strong>{item.note && <> <span class="show-repertoire-note">({item.note})</span></>}
               {' '}<span class="show-repertoire-divider" aria-hidden="true">|</span>{' '}
               <span class="show-repertoire-performers">{item.performers}</span>
               {item.key && <>{' '}<span class="show-repertoire-divider" aria-hidden="true">|</span>{' '}<span class="show-repertoire-key">Tom: {item.key}</span></>}

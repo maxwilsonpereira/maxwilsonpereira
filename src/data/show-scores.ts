@@ -14,6 +14,7 @@ const availableScores: ShowScore[] = [
   ] },
   { number: 3, title: 'The Way You Look Tonight', files: [
     { label: 'Partitura · Tom Eb', file: 'the-way-you-look-tonight-eb.pdf' },
+    { label: 'Letra e Estrutura Musical', file: 'the-way-you-look-tonight-letra-estrutura.pdf' },
   ] },
   { number: 6, title: 'Somewhere', files: [
     { label: 'Partitura · Tom F', file: 'somewhere-west-side-story-il-divo-f.pdf' },
