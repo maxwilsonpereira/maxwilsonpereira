@@ -4,7 +4,7 @@ import ShowFileActions from '@/components/ShowFileActions.astro';
 import ShowSongReference from '@/components/ShowSongReference.astro';
 import ShowSongNotice from '@/components/ShowSongNotice.astro';
 import { aiSeEuTePegoNotice } from '@/data/show-repertoire';
-import { showScores, completeLyrics } from '@/data/show-scores';
+import { showScores, completeLyrics, scoreAssetPath } from '@/data/show-scores';
 import ShowAudioTracks from '@/components/ShowAudioTracks.astro';
 import ShowAudioDialog from '@/components/ShowAudioDialog.astro';
 interface Props { route?: 'showScores' | 'showMusic'; }
@@ -29,7 +29,11 @@ const { route = 'showScores' } = Astro.props;
           {song.note && <p class="show-scores-intro">{song.note}</p>}
           {song.files.map((file) => (
             <div class="show-scores-file">
-              <span>{file.label}</span>
+              {file.highlight && song.title === 'The Way You Look Tonight' ? (
+                <a class="show-scores-file-highlight" href={scoreAssetPath(file.file)} target="_blank" rel="noopener" aria-label={`Visualizar ${song.title} — ${file.label} (PDF, nova aba)`}>
+                  <strong>{file.label}</strong>
+                </a>
+              ) : file.highlight ? <strong class="show-scores-file-highlight">{file.label}</strong> : <span>{file.label}</span>}
               <ShowFileActions file={file.file} label={`${song.title} — ${file.label}`} />
             </div>
           ))}
@@ -102,6 +106,13 @@ const { route = 'showScores' } = Astro.props;
     align-items: center;
     column-gap: var(--space-5);
     font-size: 1rem;
+  }
+
+  .show-scores-file-highlight {
+    color: var(--color-bordeaux);
+    font-size: 1.4625rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
   }
 
 </style>

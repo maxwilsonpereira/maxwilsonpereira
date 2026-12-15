@@ -3,7 +3,7 @@ import { repertoire, encores, aiSeEuTePegoScoreNotice } from './show-repertoire.
 interface ShowScore {
   number: number;
   title: string;
-  files: { label: string; file: string }[];
+  files: { label: string; file: string; highlight?: boolean }[];
   note?: string;
   unavailableNotice?: string;
 }
@@ -13,6 +13,7 @@ const availableScores: ShowScore[] = [
     { label: 'Partitura · Tom C', file: 'some-enchanted-evening-c.pdf' },
   ] },
   { number: 3, title: 'The Way You Look Tonight', files: [
+    { label: 'Letra com estrutura musical para o arranjo.', file: 'the-way-you-look-tonight-letra-arranjo.pdf', highlight: true },
     { label: 'Partitura · Tom Eb', file: 'the-way-you-look-tonight-eb.pdf' },
     { label: 'Partitura · Tom F', file: 'the-way-you-look-tonight-f.pdf' },
   ] },
