@@ -17,6 +17,9 @@ export const showMusic = [
   { number: 8, title: 'Hero', tracks: [
     { description: 'Instrumental (G)', filename: 'Hero - Instrumental (G).mp3' },
   ] },
+  { number: 10, title: 'She', tracks: [
+    { description: 'Max', filename: 'She (Charles Aznavour) - Max Wilson (2019).mp3' },
+  ] },
   { number: 13, title: 'All I Ask of You', tracks: [
     { description: 'Instrumental', filename: 'All I Ask Of You - Instrumental .mp3' },
     { description: 'Max Wilson e Marina Elali', filename: 'All I Ask of You - Max Wilson e Marina Elali.mp3' },
