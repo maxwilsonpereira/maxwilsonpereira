@@ -13,6 +13,7 @@ export const showMusic = [
   { number: 6, title: 'Somewhere', tracks: [
     { description: 'West Side Story (Geraldo e Max como DuplAlquimia)', filename: 'Somewhere - West Side Story - (Geraldo e Max como DuplAlquimia).mp3' },
     { description: 'Instrumental (F - Geraldo e Max como DuplAlquimia)', filename: 'Somewhere - West Side Story - Instrumental (F - Geraldo e Max como DuplAlquimia).mp3' },
+    { description: 'Segunda voz · Referência para estudo', filename: 'Somewhere - Second Voice Reference.mp3' },
   ] },
   { number: 8, title: 'Hero', tracks: [
     { description: 'Max Wilson, Tatiana Anderson e Fernando Hernandez (2023)', filename: 'Hero (Mariah Carey) - Max Wilson, Tatiana Anderson e Fernando Hernandez (2023).mp3' },
