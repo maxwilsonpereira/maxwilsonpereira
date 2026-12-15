@@ -5,22 +5,27 @@ import ShowSongReference from '@/components/ShowSongReference.astro';
 import ShowSongNotice from '@/components/ShowSongNotice.astro';
 import { aiSeEuTePegoNotice } from '@/data/show-repertoire';
 import { showScores, completeLyrics } from '@/data/show-scores';
+import ShowAudioTracks from '@/components/ShowAudioTracks.astro';
+import ShowAudioDialog from '@/components/ShowAudioDialog.astro';
+interface Props { route?: 'showScores' | 'showMusic'; }
+const { route = 'showScores' } = Astro.props;
 ---
 
-<ShowInfoLayout route="showScores" title="Letras & Partituras">
+<ShowInfoLayout {route} title="Material musical">
   <div class="show-scores">
     <div class="show-scores-complete">
       <div><h2>Letras Max Wilson</h2></div>
       <ShowFileActions file={completeLyrics} label="Letras Max Wilson" />
     </div>
     <p class="show-scores-intro">Arquivos disponíveis na ordem do repertório atualizado. A numeração corresponde às músicas do show. O caderno Letras Max Wilson reúne as letras disponíveis de Max; as letras de Somewhere e Hero incluem a divisão de vozes com Juliana.</p>
+    <p class="show-scores-intro">Letras, partituras, áudios de referência e instrumentais reunidos por música. Os áudios indicam os tons e as versões de cada arquivo. Clique em Play para ouvir no player.</p>
     <ol class="show-scores-list" role="list" aria-label="Arquivos por música">
       {showScores.map((song) => (
         <li value={song.number}>
           <h2><span class="show-scores-number" aria-hidden="true">{song.number}.</span> {song.title}</h2>
           {song.unavailableNotice && <ShowSongNotice message={song.unavailableNotice} />}
           {song.title === 'Ai Se Eu Te Pego' && <ShowSongNotice message={aiSeEuTePegoNotice} />}
-          <ShowSongReference title={song.title} />
+          <ShowSongReference title={song.title} includeAudio={false} />
           {song.note && <p class="show-scores-intro">{song.note}</p>}
           {song.files.map((file) => (
             <div class="show-scores-file">
@@ -28,10 +33,12 @@ import { showScores, completeLyrics } from '@/data/show-scores';
               <ShowFileActions file={file.file} label={`${song.title} — ${file.label}`} />
             </div>
           ))}
+          <ShowAudioTracks title={song.title} number={song.number} />
         </li>
       ))}
     </ol>
   </div>
+  <ShowAudioDialog />
 </ShowInfoLayout>
 
 <style>

@@ -74,8 +74,8 @@ const seoSource: Record<RouteKey, SeoData> = {
     noindex: true,
   },
   showScores: {
-    title: 'Letras & Partituras | Eternas Canções',
-    description: 'Letras e partituras para os músicos do show.',
+    title: 'Material musical | Eternas Canções',
+    description: 'Letras, partituras, áudios de referência e instrumentais para os músicos do show.',
     noindex: true,
   },
   showMusic: {

@@ -155,18 +155,24 @@ for (const route of unlisted) {
   const html = await fs.readFile(path.join(output, ...route.split('/')), 'utf8');
   const nav = html.match(/<nav\b[^>]*class="show-info-nav"[^>]*>([\s\S]*?)<\/nav>/iu)?.[1] ?? '';
   const links = [...nav.matchAll(/href="([^"]+)"/giu)].map((match) => match[1]);
-  if (links.join(',') !== [showIntro, showScores, showMaterials, showMusic].map((item) => `/${item}`).join(',')) {
-    issues.push(`${route}: musician tabs must be Information, Lyrics & Scores, Promotion, Music`);
+  if (links.join(',') !== [showIntro, showScores, showMaterials].map((item) => `/${item}`).join(',')) {
+    issues.push(`${route}: musician tabs must be Information, Musical material, Promotion`);
   }
 }
 const musicPage = await fs.readFile(path.join(output, ...showMusic.split('/')), 'utf8');
-const musicAssets = [...musicPage.matchAll(/<button\b[^>]*\bdata-src="([^"]+\.mp3)"/giu)].map((match) => match[1]);
 const expectedMusicAssets = showMusicCatalogue.flatMap((song) => song.tracks.map((track) => showAudioPath(track.filename)));
-if (new Set(musicAssets).size !== new Set(expectedMusicAssets).size || expectedMusicAssets.some((asset) => !musicAssets.includes(asset))) issues.push('Show music must contain all catalogue MP3s');
-if ([...musicPage.matchAll(/<button\b[^>]*class="track-action play-track"/giu)].length !== expectedMusicAssets.length) issues.push('Every show audio must have a shared play button');
-if ([...musicPage.matchAll(/<audio\b[^>]*class="album-audio"/giu)].length !== 1) issues.push('Show music must use one shared album audio player');
-for (const asset of musicAssets) {
-  if (!musicPage.includes(`href="${asset}" download`)) issues.push(`Show audio needs download: ${asset}`);
+for (const [name, html] of [['Material', scoresPage], ['Legacy music', musicPage]]) {
+  const musicAssets = [...html.matchAll(/<a\b[^>]*\bdata-src="([^"]+\.mp3)"/giu)].map((match) => match[1]);
+  if (musicAssets.length !== expectedMusicAssets.length || expectedMusicAssets.some((asset) => !musicAssets.includes(asset))) issues.push(name + ': must contain all catalogue MP3s once');
+  if ([...html.matchAll(/<audio\b/giu)].length !== 1 || !html.includes('id="show-audio-dialog"')) issues.push(name + ': needs one modal audio player');
+  for (const asset of expectedMusicAssets) {
+    if (!html.includes('href="' + asset + '" download')) issues.push(name + ': audio needs download: ' + asset);
+  }
+  for (const file of expectedScoreFiles) {
+    if (!html.includes('href="' + scoreAssetPath(file) + '"')) issues.push(name + ': missing PDF ' + file);
+  }
+  const song = html.match(/<li value="5"[^>]*>([\s\S]*?)<\/li>/u)?.[1] ?? '';
+  if (!song.includes('Sol maior (G)') || !song.includes('Fá maior (F)') || !song.includes('pois ela foi criada com SUNO AI.')) issues.push(name + ': Ai Se Eu Te Pego must retain key and score notices beside the song');
 }
 if (!introPage.includes(`href="/${showMaterials}"`)) issues.push('Show intro must link to materials');
 if (!showPage.includes(`href="/${showIntro}"`)) issues.push('Show materials must link back to intro');

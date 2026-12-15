@@ -3,10 +3,10 @@ import { songReferences, myWayNotice } from '@/data/show-repertoire';
 import ShowSongNotice from '@/components/ShowSongNotice.astro';
 import { pathFor } from '@/config/site';
 import { getShowAudioReference, showAudioTrackId } from '@/data/show-music';
-interface Props { title: string; }
-const { title } = Astro.props;
-const audioReference = getShowAudioReference(title);
-const audioUrl = audioReference ? `${pathFor('showMusic')}#${showAudioTrackId(audioReference.track.filename)}` : undefined;
+interface Props { title: string; includeAudio?: boolean; }
+const { title, includeAudio = true } = Astro.props;
+const audioReference = includeAudio ? getShowAudioReference(title) : undefined;
+const audioUrl = audioReference ? `${pathFor('showScores')}#${showAudioTrackId(audioReference.track.filename)}` : undefined;
 const videoUrl = songReferences[title];
 const videoLabel = title === 'Now We Are Free'
   ? 'Vídeo de referência · Juliana gostaria de cantar exatamente esta versão de Now We Are Free.'

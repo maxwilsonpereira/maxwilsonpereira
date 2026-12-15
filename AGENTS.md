@@ -17,6 +17,9 @@
 
 ## Frontend Standards
 
+- When a local page appears unchanged after an edit, verify the actual HTML and CSS returned by the exact browser origin and route (including localhost versus 127.0.0.1), using a fresh request. Check Astro dev/preview status before restarting the project server. Do not assume a successful build refreshes an already-open browser or proves the rendered appearance; distinguish source/build checks from browser verification. If browser access is unavailable, state that limitation explicitly.
+- When inspecting an updated screenshot saved over the same filename, copy it to a uniquely named temporary file before viewing it to avoid stale image previews.
+
 - Always build mobile-first and fully responsive layouts.
 - Check breakpoint-specific styles and overrides whenever you modify navigation, overlays, animations, typography, layout, or other responsive elements.
 - Follow the existing visual design before introducing new styles.
@@ -33,6 +36,12 @@
 - Update and improve SEO whenever necessary and possible, including localized SEO metadata where relevant.
 
 ## CSS & Styling Changes
+
+### Known Astro/Vite development issue
+
+- On 10 December 2026, rehearsal labels initially rendered in the correct color, then changed after loading: the HTML contained current styles while the subsequently requested Vite CSS module contained an older stylesheet. Restarting the development server resolved that observed mismatch; its underlying cause was not established.
+- If a style is correct briefly and then changes, compare the initial HTML's `style[data-vite-dev-id]` content with the `__vite__css` payload returned by the corresponding Vite module URL (for example `/src/components/Component.astro?astro&type=style&index=0&lang.css`). Checking only source files, initial HTML, or a production build is insufficient.
+- Inspect the fully loaded browser's computed styles and matched rules before changing selectors. Do not conceal a module mismatch with additional overrides, `!important`, arbitrary delays, cache-busting URLs, reload loops, or routine cache deletion. Restart only when evidence supports stale server output, and distinguish a verified mismatch from an unproven cause.
 
 When modifying CSS, styles, or class behavior, **avoid adding overrides at the bottom of the file or introducing higher-specificity rules just to force the desired result**.
 

@@ -1253,14 +1253,14 @@ h2.accent {
   align-items: center;
   justify-content: center;
   width: max-content;
-  min-height: 36px;
+  min-height: var(--track-action-min-height, 36px);
   padding: 8px 10px;
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-full);
   background: rgba(255, 255, 255, 0.06);
   color: var(--text-primary);
   font: inherit;
-  font-size: 0.82rem;
+  font-size: var(--track-action-font-size, 0.82rem);
   font-weight: 800;
   text-decoration: none;
   white-space: nowrap;
@@ -1282,8 +1282,8 @@ h2.accent {
 }
 
 .track-action:hover {
-  background: rgba(29, 185, 84, 0.16);
-  border-color: rgba(29, 185, 84, 0.45);
+  background: var(--track-action-hover-background, rgba(29, 185, 84, 0.16));
+  border-color: var(--track-action-hover-border, rgba(29, 185, 84, 0.45));
   color: #ffffff;
   transform: translateY(-1px);
 }
@@ -1334,16 +1334,16 @@ h2.accent {
 }
 
 .play-track {
-  background: #1db954;
-  border-color: #1db954;
-  color: #07140b;
+  background: var(--track-play-background, #1db954);
+  border-color: var(--track-play-background, #1db954);
+  color: var(--track-play-color, #07140b);
   min-width: 150px;
 }
 
 .content-section .play-track,
 .content-section .play-track:hover,
 .content-section .play-track:focus-visible {
-  color: #07140b;
+  color: var(--track-play-color, #07140b);
 }
 
 .content-section .play-track:disabled {

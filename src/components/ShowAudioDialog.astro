@@ -1,0 +1,66 @@
+﻿<dialog id="show-audio-dialog" aria-labelledby="show-audio-title" aria-describedby="show-audio-description">
+  <form method="dialog"><button type="submit" autofocus>Fechar</button></form>
+  <h2 id="show-audio-title"></h2>
+  <p id="show-audio-description"></p>
+  <audio controls preload="none" aria-label="Player de áudio">Seu navegador não suporta reprodução de áudio.</audio>
+  <p class="show-audio-status" role="status"></p>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#show-audio-dialog');
+  if (dialog) {
+    const audio = dialog.querySelector<HTMLAudioElement>('audio')!;
+    const title = dialog.querySelector<HTMLElement>('#show-audio-title')!;
+    const description = dialog.querySelector<HTMLElement>('#show-audio-description')!;
+    const status = dialog.querySelector<HTMLElement>('[role="status"]')!;
+    let trigger: HTMLElement | undefined;
+    document.querySelectorAll<HTMLAnchorElement>('[data-show-audio]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        trigger = link;
+        title.textContent = link.dataset.title ?? '';
+        description.textContent = link.dataset.description ?? '';
+        status.textContent = '';
+        if (audio.src !== link.href) audio.src = link.href;
+        document.querySelectorAll<HTMLAudioElement>('audio').forEach((other) => { if (other !== audio) other.pause(); });
+        dialog.showModal();
+        audio.play().catch(() => {
+          if (dialog.open) status.textContent = 'Não foi possível iniciar o áudio. Tente o Play no player ou baixe o MP3.';
+        });
+      });
+    });
+    dialog.addEventListener('close', () => { audio.pause(); trigger?.focus({ preventScroll: true }); });
+    dialog.addEventListener('click', (event) => {
+      const bounds = dialog.getBoundingClientRect();
+      if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
+    });
+    audio.addEventListener('error', () => { status.textContent = 'Não foi possível carregar o áudio. Tente novamente ou baixe o MP3.'; });
+    audio.addEventListener('playing', () => { status.textContent = ''; });
+  }
+</script>
+<style>
+  dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(32rem, calc(100% - 2 * var(--page-gutter)));
+    max-height: calc(100dvh - 2 * var(--page-gutter));
+    overflow-y: auto;
+    padding: var(--space-5);
+    border: 0;
+    background: var(--color-ivory);
+    color: var(--color-graphite);
+    box-shadow: 0 2rem 5rem rgb(0 0 0 / 48%);
+    font-family: var(--font-body);
+  }
+  dialog::backdrop { background: rgb(16 16 15 / 75%); }
+  form { display: flex; justify-content: flex-end; margin-bottom: var(--space-4); }
+  button { min-height: 2.75rem; padding: var(--space-2) var(--space-4); border: 1px solid currentColor; border-radius: 0.25rem; background: transparent; color: var(--color-bordeaux); font: inherit; cursor: pointer; }
+  button:hover { background: var(--color-bordeaux); color: var(--color-ivory); }
+  h2 { margin: 0 0 var(--space-3); font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.2; color: var(--color-ink); }
+  p { margin: 0 0 var(--space-5); font-size: 1rem; overflow-wrap: anywhere; }
+  audio { display: block; width: 100%; }
+  .show-audio-status { margin: var(--space-3) 0 0; }
+  .show-audio-status:empty { display: none; }
+  @media (min-width: 48rem) { dialog { padding: var(--space-6); } }
+</style>

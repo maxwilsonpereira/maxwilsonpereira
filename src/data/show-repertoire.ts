@@ -31,6 +31,7 @@ export const encores: ShowSong[] = [
 ];
 
 export const songReferences: Record<string, string> = {
+  'Hero': 'https://youtu.be/bw-21fF5r9A?si=cJp4-qZaRsWctQEn',
   'She': 'https://youtu.be/9mADagwx63w?si=FENa_hNqlyyLiMZG',
   'Now We Are Free': 'https://youtu.be/QpbzTvwPo9k?si=8lC_RSXgc_leUqHg',
   'My Way': 'https://youtu.be/3OcUY6PW8Z8?si=drPQjmv8Dpwm49OV',

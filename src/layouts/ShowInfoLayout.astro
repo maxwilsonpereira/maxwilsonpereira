@@ -10,9 +10,8 @@ interface Props {
 const { route, title, titleAccent } = Astro.props;
 const sections = [
   { route: 'showInfo', label: 'Informações', mobileLabel: 'Infos' },
-  { route: 'showScores', label: 'Letras & Partituras', mobileLabel: 'PDFs' },
+  { route: 'showScores', label: 'Material musical', mobileLabel: 'Material' },
   { route: 'showMaterials', label: 'Divulgação', mobileLabel: 'Mídia' },
-  { route: 'showMusic', label: 'Músicas (MP3)', mobileLabel: 'MP3' },
 ] as const;
 ---
 
@@ -21,7 +20,7 @@ const sections = [
     <div class="show-info-content">
       <nav class="show-info-nav" aria-label="Área dos músicos">
         {sections.map((section) => (
-          <a href={pathFor(section.route)} aria-current={route === section.route ? 'page' : undefined}>
+          <a href={pathFor(section.route)} aria-current={(route === 'showMusic' ? 'showScores' : route) === section.route ? 'page' : undefined}>
             <span class="show-info-label-mobile">{section.mobileLabel}</span>
             <span class="show-info-label-full">{section.label}</span>
           </a>

@@ -14,7 +14,7 @@ const availableScores: ShowScore[] = [
   ] },
   { number: 3, title: 'The Way You Look Tonight', files: [
     { label: 'Partitura · Tom Eb', file: 'the-way-you-look-tonight-eb.pdf' },
-    { label: 'Letra e Estrutura Musical', file: 'the-way-you-look-tonight-letra-estrutura.pdf' },
+    { label: 'Partitura · Tom F', file: 'the-way-you-look-tonight-f.pdf' },
   ] },
   { number: 6, title: 'Somewhere', files: [
     { label: 'Partitura · Tom F', file: 'somewhere-west-side-story-il-divo-f.pdf' },
@@ -41,7 +41,6 @@ const availableScores: ShowScore[] = [
   ] },
   { number: 17, title: 'My Way', files: [
     { label: 'Partitura · Mi bemol maior (Eb) · Tom do show', file: 'my-way-eb.pdf' },
-    { label: 'Letra · Tom do show: Eb maior', file: 'my-way-letra.pdf' },
   ] },
 ];
 

@@ -1,0 +1,43 @@
+﻿---
+import { showMusic, showAudioPath, showAudioTrackId } from '@/data/show-music';
+interface Props { title: string; number: number; }
+const { title, number } = Astro.props;
+const song = showMusic.find((song) => song.number === number);
+---
+{song && <div class="show-audio-tracks">
+  {song.tracks.map((track) => <div class="show-audio-track" id={showAudioTrackId(track.filename)}>
+    <span>Áudio · {track.description}</span>
+    <span class="show-audio-actions">
+      <a class="track-action play-track" href={showAudioPath(track.filename)} data-show-audio data-src={showAudioPath(track.filename)} data-title={title} data-description={track.description} aria-haspopup="dialog" aria-controls="show-audio-dialog" aria-label={`Play: ${title} · ${track.description}`}>
+        Play
+      </a>
+      <a class="show-audio-download" href={showAudioPath(track.filename)} download aria-label={`Baixar MP3: ${title} · ${track.description}`}>Baixar MP3</a>
+    </span>
+  </div>)}
+</div>}
+<style>
+  .show-audio-tracks {
+    --track-play-background: var(--color-bordeaux);
+    --track-play-color: var(--color-paper);
+    --track-action-hover-background: var(--color-ink);
+    --track-action-hover-border: var(--color-ink);
+    --track-action-font-size: 1rem;
+    --track-action-min-height: 2.75rem;
+    display: grid;
+    gap: var(--space-3);
+    margin-block: var(--space-3);
+  }
+  .show-audio-track {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    font-size: 1rem;
+    scroll-margin-top: calc(var(--header-height) + var(--space-5));
+  }
+  .show-audio-track > span:first-child { flex: 1 1 20rem; }
+  .show-audio-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }
+  .show-audio-download { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--color-bordeaux); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+  .show-audio-download:hover, .show-audio-download:focus-visible { color: var(--color-ink); }
+</style>
