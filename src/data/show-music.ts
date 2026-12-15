@@ -17,6 +17,7 @@ export const showMusic = [
   { number: 8, title: 'Hero', tracks: [
     { description: 'Max Wilson, Tatiana Anderson e Fernando Hernandez (2023)', filename: 'Hero (Mariah Carey) - Max Wilson, Tatiana Anderson e Fernando Hernandez (2023).mp3' },
     { description: 'Segunda voz · Referência para estudo', filename: 'Hero - Second Voice Reference.mp3' },
+    { description: 'Segunda voz · Referência para estudo (2ª opção)', filename: 'Hero - Second Voice Reference (2nd option).mp3' },
     { description: 'Instrumental (G)', filename: 'Hero - Instrumental (G).mp3' },
   ] },
   { number: 10, title: 'She', tracks: [
