@@ -37,7 +37,15 @@ const song = showMusic.find((song) => song.number === number);
     scroll-margin-top: calc(var(--header-height) + var(--space-5));
   }
   .show-audio-track > span:first-child { flex: 1 1 20rem; }
-  .show-audio-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }
+  .show-audio-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2) var(--space-5);
+    max-width: 100%;
+    margin-inline-start: auto;
+  }
   .show-audio-download { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--color-bordeaux); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
   .show-audio-download:hover, .show-audio-download:focus-visible { color: var(--color-ink); }
 </style>
