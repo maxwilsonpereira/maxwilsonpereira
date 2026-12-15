@@ -13,9 +13,9 @@ const videoLabel = title === 'Now We Are Free'
   : `Vídeo de referência · ${title}`;
 ---
 
+{title === 'My Way' && <ShowSongNotice message={myWayNotice} />}
 {(audioReference || videoUrl) && (
   <div class="show-song-reference">
-    {title === 'My Way' && <ShowSongNotice message={myWayNotice} />}
     {audioReference && (
       <a href={audioUrl}>Ouvir áudio de referência · {title} · {audioReference.instrumental ? 'Instrumental' : 'Com voz'}</a>
     )}
