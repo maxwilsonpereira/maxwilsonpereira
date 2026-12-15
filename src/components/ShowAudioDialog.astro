@@ -1,5 +1,11 @@
 ﻿<dialog id="show-audio-dialog" aria-labelledby="show-audio-title" aria-describedby="show-audio-description">
-  <form method="dialog"><button type="submit" autofocus>Fechar</button></form>
+  <form method="dialog">
+    <button type="submit" aria-label="Fechar player de áudio" title="Fechar" autofocus>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </svg>
+    </button>
+  </form>
   <h2 id="show-audio-title"></h2>
   <p id="show-audio-description"></p>
   <audio controls preload="none" aria-label="Player de áudio">Seu navegador não suporta reprodução de áudio.</audio>
@@ -55,9 +61,9 @@
   }
   dialog::backdrop { background: rgb(16 16 15 / 75%); }
   form { display: flex; justify-content: flex-end; margin-bottom: var(--space-4); }
-  button { min-height: 2.75rem; padding: var(--space-2) var(--space-4); border: 1px solid currentColor; border-radius: 0.25rem; background: transparent; color: var(--color-bordeaux); font: inherit; cursor: pointer; }
+  button { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: var(--space-2); border: 1px solid currentColor; border-radius: 0.25rem; background: transparent; color: var(--color-bordeaux); font: inherit; cursor: pointer; }
   button:hover { background: var(--color-bordeaux); color: var(--color-ivory); }
-  h2 { margin: 0 0 var(--space-3); font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.2; color: var(--color-ink); }
+  h2 { margin: 0 0 var(--space-3); font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 700; line-height: 1.2; color: var(--color-ink); }
   p { margin: 0 0 var(--space-5); font-size: 1rem; overflow-wrap: anywhere; }
   audio { display: block; width: 100%; }
   .show-audio-status { margin: var(--space-3) 0 0; }
