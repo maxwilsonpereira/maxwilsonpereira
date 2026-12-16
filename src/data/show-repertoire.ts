@@ -36,5 +36,4 @@ export const songReferences: Record<string, string> = {
 };
 
 export const myWayNotice = 'No show, Max cantará em Mi bemol maior (Eb), conforme a partitura disponibilizada.';
-export const aiSeEuTePegoNotice = 'Atenção: o áudio de referência está em Sol maior (G). No show, Max cantará em Fá maior (F).';
 export const aiSeEuTePegoScoreNotice = 'Não existe partitura desta versão de Ai Se Eu Te Pego, pois ela foi criada com SUNO AI.';

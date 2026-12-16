@@ -172,7 +172,7 @@ for (const [name, html] of [['Material', scoresPage], ['Legacy music', musicPage
     if (!html.includes('href="' + scoreAssetPath(file) + '"')) issues.push(name + ': missing PDF ' + file);
   }
   const song = html.match(/<li value="5"[^>]*>([\s\S]*?)<\/li>/u)?.[1] ?? '';
-  if (!song.includes('Sol maior (G)') || !song.includes('Fá maior (F)') || !song.includes('pois ela foi criada com SUNO AI.')) issues.push(name + ': Ai Se Eu Te Pego must retain key and score notices beside the song');
+  if (song.includes('Sol maior (G)') || !song.includes('Fá maior (F)') || !song.includes('pois ela foi criada com SUNO AI.')) issues.push(name + ': Ai Se Eu Te Pego must use the F-major audio and retain its score notice without the outdated G-major warning');
 }
 if (!introPage.includes(`href="/${showMaterials}"`)) issues.push('Show intro must link to materials');
 if (!showPage.includes(`href="/${showIntro}"`)) issues.push('Show materials must link back to intro');

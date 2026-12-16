@@ -1,9 +1,5 @@
 ---
 import { repertoire, encores } from '@/data/show-repertoire';
-import ShowSongReference from '@/components/ShowSongReference.astro';
-import ShowSongNotice from '@/components/ShowSongNotice.astro';
-import { showScores } from '@/data/show-scores';
-import { aiSeEuTePegoNotice } from '@/data/show-repertoire';
 const groups = [
   { title: 'Repertório do show', id: 'show-repertoire-title', start: 1, items: repertoire },
   { title: 'Bis', id: 'show-encores-title', start: repertoire.length + 1, items: encores },
@@ -14,9 +10,9 @@ const groups = [
   {groups.map((group, groupIndex) => (
     <>
       {groupIndex === 1 && <p class="show-repertoire-pause">Fim · Agradecimentos</p>}
-      <h2 id={group.id}>{group.title}</h2>
+      {groupIndex === 0 && <h2 id={group.id}>{group.title}</h2>}
       {groupIndex === 0 && <p>{repertoire.length + encores.length} números, incluindo um bis.</p>}
-      <ol start={group.start} aria-labelledby={group.id}>
+      <ol start={group.start} aria-labelledby={groupIndex === 0 ? group.id : undefined} aria-label={groupIndex === 1 ? group.title : undefined}>
         {group.items.map((item, index) => (
           <li>
             <span class="show-repertoire-number" aria-hidden="true">{group.start + index}.</span>
@@ -27,9 +23,6 @@ const groups = [
               {item.key && <>{' '}<span class="show-repertoire-divider" aria-hidden="true">|</span>{' '}<span class="show-repertoire-key">Tom: {item.key}</span></>}
               {' '}<span class="show-repertoire-divider" aria-hidden="true">|</span>{' '}
               <span class="show-repertoire-duration">{item.duration}</span>
-              {showScores[group.start + index - 1].unavailableNotice && <ShowSongNotice message={showScores[group.start + index - 1].unavailableNotice!} />}
-              {item.title === 'Ai Se Eu Te Pego' && <ShowSongNotice message={aiSeEuTePegoNotice} />}
-              <ShowSongReference title={item.title} />
             </div>
           </li>
         ))}

@@ -3,8 +3,8 @@ import { songReferences, myWayNotice } from '@/data/show-repertoire';
 import ShowSongNotice from '@/components/ShowSongNotice.astro';
 import { pathFor } from '@/config/site';
 import { getShowAudioReference, showAudioTrackId } from '@/data/show-music';
-interface Props { title: string; includeAudio?: boolean; }
-const { title, includeAudio = true } = Astro.props;
+interface Props { title: string; includeAudio?: boolean; includeKeyNotice?: boolean; }
+const { title, includeAudio = true, includeKeyNotice = true } = Astro.props;
 const audioReference = includeAudio ? getShowAudioReference(title) : undefined;
 const audioUrl = audioReference ? `${pathFor('showScores')}#${showAudioTrackId(audioReference.track.filename)}` : undefined;
 const videoUrl = songReferences[title];
@@ -13,7 +13,7 @@ const videoLabel = title === 'Now We Are Free'
   : `Vídeo de referência · ${title}`;
 ---
 
-{title === 'My Way' && <ShowSongNotice message={myWayNotice} />}
+{includeKeyNotice && title === 'My Way' && <ShowSongNotice message={myWayNotice} />}
 {(audioReference || videoUrl) && (
   <div class="show-song-reference">
     {audioReference && (

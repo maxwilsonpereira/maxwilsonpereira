@@ -7,8 +7,7 @@ export const showMusic = [
     { description: 'Max Wilson', filename: 'Eu nunca mais vou te esquecer - Max Wilson.mp3' },
   ] },
   { number: 5, title: 'Ai Se Eu Te Pego', tracks: [
-    { description: 'SUNO AI · Referência em Sol maior (G) · No show: Fá maior (F)', filename: 'Ai Se Eu Te Pego (Romantic) - Max Wilson Pereira (G).mp3' },
-    { description: 'SUNO AI · Instrumental em Sol maior (G) · No show: Fá maior (F)', filename: 'Ai Se Eu Te Pego (Romantic) - Instrumental (G, recording).mp3' },
+    { description: 'Max Wilson · Versão romântica · Fá maior (F) · Áudio transposto digitalmente um tom abaixo para o tom do show. Por esse motivo, o timbre original da gravação está alterado.', filename: 'Ai Se Eu Te Pego versão romântica - Max Wilson (F, TRANSPOSED DOWN A TONE).mp3' },
   ] },
   { number: 6, title: 'Somewhere', tracks: [
     { description: 'West Side Story (Geraldo e Max como DuplAlquimia)', filename: 'Somewhere - West Side Story - (Geraldo e Max como DuplAlquimia).mp3' },
@@ -28,12 +27,15 @@ export const showMusic = [
     { description: 'Max Wilson e Marina Elali', filename: 'All I Ask of You - Max Wilson e Marina Elali.mp3' },
     { description: 'Instrumental', filename: 'All I Ask Of You - Instrumental .mp3' },
   ] },
+  { number: 14, title: 'La Vie En Rose', tracks: [
+    { description: 'Sylvia Massari · Musical Chatô', filename: 'La Vie En Rose (Musical Chatô) - Sylvia Massari.mp3' },
+  ] },
   { number: 16, title: 'Eu Sei que Vou te Amar', tracks: [
     { description: '(D) - Silvia e Max', filename: 'Eu sei que vou te amar (D) - Silvia e Max.mp3' },
     { description: 'Instrumental (D)', filename: 'Eu sei que vou te amar - Instrumental (D).mp3' },
   ] },
   { number: 17, title: 'My Way', tracks: [
-    { description: 'Max Wilson (2022)', filename: 'My Way - Max Wilson (2022).mp3' },
+    { description: 'Max Wilson · Mi bemol maior (Eb) · Áudio transposto digitalmente um semitom abaixo para o tom do show. Por esse motivo, o timbre original da gravação está alterado.', filename: 'My Way - Max Wilson (Eb, TRANSPOSED DOWN A SEMITONE).mp3' },
   ] },
 ];
 
