@@ -78,6 +78,11 @@ const seoSource: Record<RouteKey, SeoData> = {
     description: 'Letras, partituras, áudios de referência e instrumentais para os músicos do show.',
     noindex: true,
   },
+  showScript: {
+    title: 'Roteiro de palco | Eternas Canções',
+    description: 'Sequência musical, entradas, falas e transições do show Eternas Canções, com roteiro para download em PDF.',
+    noindex: true,
+  },
   showMusic: {
     title: 'Músicas (MP3) | Eternas Canções',
     description: 'Áudios de referência e instrumentais para os músicos do show.',

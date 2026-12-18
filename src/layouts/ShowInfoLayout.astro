@@ -3,14 +3,15 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { pathFor } from '@/config/site';
 
 interface Props {
-  route: 'showInfo' | 'showMaterials' | 'showScores' | 'showMusic';
+  route: 'showInfo' | 'showMaterials' | 'showScores' | 'showMusic' | 'showScript';
   title: string;
   titleAccent?: string;
 }
 const { route, title, titleAccent } = Astro.props;
 const sections = [
   { route: 'showInfo', label: 'Informações', mobileLabel: 'Infos' },
-  { route: 'showScores', label: 'Material musical', mobileLabel: 'Material' },
+  { route: 'showScores', label: 'Material Musical', mobileLabel: 'Material' },
+  { route: 'showScript', label: 'Roteiro de Palco', mobileLabel: 'Roteiro' },
   { route: 'showMaterials', label: 'Divulgação', mobileLabel: 'Mídia' },
 ] as const;
 ---
@@ -65,7 +66,7 @@ const sections = [
   .show-info-nav {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-3) var(--space-6);
+    gap: var(--space-3) clamp(0.75rem, 3vw, 2rem);
     margin-bottom: var(--space-7);
     border-bottom: 1px solid var(--color-line-light);
   }

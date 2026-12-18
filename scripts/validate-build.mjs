@@ -23,7 +23,8 @@ const showIntro = 'pages/infos-show.html';
 const showMaterials = 'pages/infos-show/material-de-divulgacao.html';
 const showScores = 'pages/infos-show/letras-e-partituras.html';
 const showMusic = 'pages/infos-show/musicas-mp3.html';
-const unlisted = [showIntro, showMaterials, showScores, showMusic];
+const showScript = 'pages/infos-show/roteiro-de-palco.html';
+const unlisted = [showIntro, showMaterials, showScores, showMusic, showScript];
 const indexableTranslated = translated.filter((route) => route !== 'pages/albums/so-in-love.html');
 const expected = [...locales.flatMap((locale) => translated.map((route) => `${locale}${route}`)), ...portugueseOnly, ...unlisted, '404.html'];
 const issues = [];
@@ -155,8 +156,8 @@ for (const route of unlisted) {
   const html = await fs.readFile(path.join(output, ...route.split('/')), 'utf8');
   const nav = html.match(/<nav\b[^>]*class="show-info-nav"[^>]*>([\s\S]*?)<\/nav>/iu)?.[1] ?? '';
   const links = [...nav.matchAll(/href="([^"]+)"/giu)].map((match) => match[1]);
-  if (links.join(',') !== [showIntro, showScores, showMaterials].map((item) => `/${item}`).join(',')) {
-    issues.push(`${route}: musician tabs must be Information, Musical material, Promotion`);
+  if (links.join(',') !== [showIntro, showScores, showScript, showMaterials].map((item) => `/${item}`).join(',')) {
+    issues.push(`${route}: musician tabs must be Information, Musical material, Stage script, Promotion`);
   }
 }
 const musicPage = await fs.readFile(path.join(output, ...showMusic.split('/')), 'utf8');

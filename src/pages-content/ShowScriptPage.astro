@@ -1,0 +1,64 @@
+---
+import ShowInfoLayout from '@/layouts/ShowInfoLayout.astro';
+import { showScript } from '@/data/show-script';
+---
+
+<ShowInfoLayout route="showScript" title="Roteiro de palco">
+  <div class="script-download">
+    <a class="button button-primary" href="/assets/show/roteiro-palco.pdf" download="ROTEIRO PALCO.pdf">Baixar roteiro em PDF</a>
+  </div>
+  <ol class="stage-script">
+    {showScript.map((entry) => (
+      <li>
+        <h2>{entry.title}</h2>
+        {entry.notes.length > 0 && (
+          <ul>
+            {entry.notes.map((note) => <li>{note}</li>)}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ol>
+</ShowInfoLayout>
+
+<style>
+  .script-download {
+    margin-bottom: var(--space-6);
+  }
+
+  .stage-script {
+    max-width: 68ch;
+    padding-left: 2rem;
+    list-style: decimal;
+  }
+
+  .stage-script > li {
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-line-light);
+  }
+
+  .stage-script > li::marker {
+    color: var(--color-bordeaux);
+    font-weight: 700;
+  }
+
+  .stage-script h2 {
+    margin: 0;
+    color: var(--color-bordeaux);
+    font-family: var(--font-body);
+    font-size: var(--editorial-prose-size);
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .stage-script ul {
+    margin-top: var(--space-3);
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .stage-script ul li + li {
+    margin-top: var(--space-2);
+  }
+</style>
