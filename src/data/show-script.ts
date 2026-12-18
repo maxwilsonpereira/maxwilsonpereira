@@ -26,13 +26,13 @@ export const showScript = [
   {
     "title": "AI SE EU TE PEGO (F) (VERSÃO ROMÂNTICA) - SOLO MAX",
     "notes": [
-      "MAX FALA COM O PÚBLICO"
+      "MAX FALA COM O PÚBLICO",
+      "MAX CHAMA JULIANA AO PALCO"
     ]
   },
   {
     "title": "SOMEWHERE (F) - DUETO MAX E JULIANA",
     "notes": [
-      "MAX CHAMA JULIANA AO PALCO",
       "JULIANA FALA COM O PÚBLICO"
     ]
   },
