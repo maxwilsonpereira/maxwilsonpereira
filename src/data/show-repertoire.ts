@@ -21,7 +21,7 @@ export const repertoire: ShowSong[] = [
   { title: 'Think Of Me', note: '', performers: 'Solo · Juliana', duration: '3 min 40 s', key: '' },
   { title: 'All I Ask Of You', note: '', performers: 'Dueto · Max e Juliana', duration: '3 min 40 s', key: '' },
   { title: 'La Vie En Rose', note: '', performers: 'Solo · Sylvia', duration: '3 min 40 s', key: '' },
-  { title: 'Ave Maria No Morro', note: '', performers: 'Solo · Sylvia', duration: '3 min 30 s', key: '' },
+  { title: "L'Hymne à L'amour", note: '', performers: 'Solo · Sylvia', duration: '3 min 30 s', key: '' },
   { title: 'Eu Sei Que Vou Te Amar', note: '', performers: 'Dueto · Max e Sylvia', duration: '1 min 40 s', key: 'D' },
   { title: 'My Way', note: 'Frank Sinatra', performers: 'Solo · Max', duration: '3 min 40 s', key: 'Eb' },
 ];
